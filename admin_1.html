@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>لوحة تحكم بيتزا باريس</title>
+<meta name="theme-color" content="#0f0f0f">
+<meta name="robots" content="noindex, nofollow">
+  <!-- ================== إعدادات Firebase — عدّل القيم دي ==================
+       من Firebase Console: Project settings → Your apps → Web app → Config.
+       بدّل كل قيمة مكتوب فيها PASTE_ بالقيمة الحقيقية.
+       طول ما فيه PASTE_ الصفحة بتشتغل بالمنيو المحفوظ جوه الملف (نسخة احتياطية كاملة).
+       ====================================================================== -->
+  <script>
+    window.PARIS_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBxLjw0e-NoJ5CmnsJYJxSEB7AV1jyPEN4",
+      authDomain: "paris-pizza.firebaseapp.com",
+      projectId: "paris-pizza",
+      storageBucket: "paris-pizza.firebasestorage.app",
+      messagingSenderId: "423774883618",
+      appId: "1:423774883618:web:2591f8b9c4ccfd196a9f7b"
+    };
+  </script>
+<!--
+  ================= لوحة تحكم صاحب مطعم بيتزا باريس =================
+  ١) اعمل مشروع Firebase اسمه paris-pizza وفعّل Firestore (Production mode).
+  ٢) Authentication → Sign-in method → فعّل Email/Password.
+  ٣) Authentication → Users → Add user → إيميل صاحب المطعم وباسورد.
+  ٤) Project settings → Your apps → Web app → انسخ القيم وحطها في firebaseConfig تحت
+     (بدّل كل قيمة مكتوب فيها PASTE_ بالقيمة الحقيقية).
+  ٥) افتح الصفحة دي، سجّل دخول، وروح تبويب «الإعدادات» → «استيراد من seed.json»
+     عشان الـ١٤٩ صنف والـ١٤ قسم يدخلوا الداتابيز مرة واحدة.
+
+  قواعد Firestore (Firestore → Rules):
+
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      match /{document=**} {
+        allow read: if true;
+        allow write: if request.auth != null;
+      }
+    }
+  }
+
+  قراءة للجميع (المنيو مفتوح للزوار) وكتابة بس للحساب اللي داخل.
+  لتقفيلها أكتر: بدّل request.auth != null بـ request.auth.uid == 'UID-صاحب-المطعم'.
+-->
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #171717;
+    --surface-2: #212121;
+    --accent: #ffd400;
+    --accent-ink: #1a1400;
+    --text: #ffffff;
+    --muted: #a3a3a3;
+    --border: rgba(255, 255, 255, 0.12);
+    --danger: #f87171;
+    --ok: #6ee7b7;
+    --radius: 14px;
+    --font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body { min-height: 100vh; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3 { margin: 0; line-height: 1.35; }
+  h2 { font-size: 1.15rem; }
+  h3 { font-size: 1rem; }
+  code { background: #262626; padding: 1px 5px; border-radius: 6px; font-size: .85em; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid transparent;
+    font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.primary:active { background: #ffe14d; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+  .btn.ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+  .btn.danger { background: rgba(248, 113, 113, .12); color: var(--danger); border-color: rgba(248, 113, 113, .4); }
+  .btn.small { min-height: 40px; padding: 0 14px; font-size: .88rem; }
+  .btn.tiny { min-height: 34px; padding: 0 12px; font-size: .82rem; }
+  .btn:disabled { opacity: .55; }
+  .btn.block { width: 100%; }
+
+  .field { display: block; margin-bottom: 14px; }
+  .field > span { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+  .input {
+    width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 12px;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    font: inherit; font-size: 1rem;
+  }
+  textarea.input { min-height: 88px; resize: vertical; line-height: 1.6; }
+  .input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+  .error { color: var(--danger); font-size: .88rem; margin: 8px 0; }
+  .hint { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 8px 0; }
+  .hint.tiny { font-size: .78rem; }
+  .empty { color: var(--muted); font-size: .92rem; text-align: center; padding: 28px 10px; }
+  .sep { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+
+  /* ---------- login ---------- */
+  .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 18px; }
+  .login-card {
+    width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 26px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  }
+  .login-card .logo { font-size: 2.2rem; line-height: 1; margin-bottom: 10px; }
+  .login-card h1 { font-size: 1.25rem; margin-bottom: 8px; }
+  .login-card .lead { color: var(--muted); font-size: .9rem; line-height: 1.7; margin: 0 0 20px; }
+  .login-card .btn { width: 100%; }
+  .login-card .btn.ghost { margin-top: 10px; }
+
+  /* ---------- app ---------- */
+  .app-header {
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: rgba(15, 15, 15, .96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .app-header-text { flex: 1; min-width: 0; }
+  .app-title { font-weight: 800; font-size: 1rem; }
+  .app-sub { color: var(--muted); font-size: .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .net-bar { background: rgba(248, 113, 113, .15); color: var(--danger); text-align: center; font-size: .82rem; padding: 8px 12px; }
+  main { padding: 16px 16px 110px; max-width: 720px; margin: 0 auto; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .toolbar { display: grid; grid-template-columns: 1fr 150px; gap: 8px; margin-bottom: 10px; }
+
+  .list { display: grid; gap: 10px; margin-top: 10px; }
+  .item-row {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .item-row.is-off { opacity: .55; }
+  .item-main { flex: 1; min-width: 0; }
+  .item-name { font-weight: 700; font-size: .97rem; margin-bottom: 3px; }
+  .item-meta { color: var(--muted); font-size: .8rem; }
+  .item-text { color: var(--muted); font-size: .84rem; line-height: 1.6; margin-top: 4px; }
+
+  .switch-wrap { display: inline-flex; align-items: center; padding: 4px; }
+  .switch { appearance: none; width: 48px; height: 28px; border-radius: 999px; background: #3a3a3a; position: relative; cursor: pointer; transition: background .15s; flex-shrink: 0; }
+  .switch::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: inset-inline-start .15s; }
+  .switch:checked { background: #3f8f4a; }
+  .switch:checked::after { inset-inline-start: 23px; }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 16px; font-size: .95rem; }
+
+  /* ---------- sheets ---------- */
+  .sheet { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .6); display: flex; align-items: flex-end; }
+  .sheet-panel {
+    width: 100%; max-height: 92vh; overflow-y: auto; background: var(--surface);
+    border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border); max-width: 620px; margin: 0 auto;
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .icon-btn { background: transparent; border: 0; color: var(--muted); font-size: 1.1rem; cursor: pointer; min-width: 40px; min-height: 40px; }
+  .sheet-actions { display: grid; gap: 10px; margin-top: 6px; }
+  .variant-rows { display: grid; gap: 8px; margin-bottom: 10px; }
+  .variant-row { display: grid; grid-template-columns: 1fr 110px 40px; gap: 8px; align-items: center; }
+
+  /* ---------- tabbar ---------- */
+  .tabbar {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(3, 1fr);
+    background: rgba(18, 18, 18, .98); border-top: 1px solid var(--border);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tab { background: transparent; border: 0; color: var(--muted); font: inherit; font-size: .78rem; padding: 10px 4px 12px; display: grid; gap: 3px; justify-items: center; cursor: pointer; }
+  .tab .tab-ico { height: 22px; display: block; }
+  .tab .tab-ico svg { display: block; }
+  .tab.is-active { color: var(--accent); font-weight: 700; }
+
+  .toast {
+    position: fixed; inset-inline: 16px; bottom: 92px; z-index: 80; text-align: center;
+    background: #262626; color: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; font-size: .9rem; box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+  }
+  .toast.is-error { background: rgba(127, 29, 29, .95); border-color: rgba(248, 113, 113, .5); }
+
+  details { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+  summary { cursor: pointer; font-weight: 700; font-size: .9rem; }
+  pre { background: #0b0b0b; border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: .74rem; direction: ltr; text-align: left; line-height: 1.6; }
+</style>
+<style>
+  /* ثيم بيتزا باريس — نفس ألوان المنيو */
+  :root {
+    --bg: #140506;
+    --surface: #1f0809;
+    --surface-2: #2c0d0e;
+    --accent: #ffc531;
+    --accent-ink: #2a0505;
+    --border: rgba(255, 255, 255, 0.12);
+  }
+  body { background-color: #140506; }
+  .app-header { background: rgba(20, 5, 6, 0.96); }
+  .login-card { background: #1f0809; }
+  .btn.primary:active { background: #ffd76e; }
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="login-view">
+  <div class="login-card">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="46" height="46" fill="none"><circle cx="12" cy="12" r="10" fill="#e0a04a"></circle><circle cx="12" cy="12" r="8.4" fill="#dc0000"></circle><circle cx="12" cy="12" r="7.2" fill="#ffd97a"></circle><circle cx="9" cy="9.4" r="1.7" fill="#b31217"></circle><circle cx="15" cy="10.4" r="1.7" fill="#b31217"></circle><circle cx="11" cy="15.4" r="1.7" fill="#b31217"></circle><path d="M12 4.8v14.4M4.8 12h14.4" stroke="#e0a04a" stroke-width="0.9" stroke-opacity="0.5"></path></svg>
+    </div>
+    <h1>لوحة تحكم بيتزا باريس</h1>
+    <p class="lead">ادخل بإيميل المطعم والباسورد عشان تعدّل المنيو والأسعار والعروض. اللي تحفظه هنا بيظهر للعملاء على طول.</p>
+    <p class="error" id="config-warning" hidden>إعدادات Firebase لسه فاضية في أول الملف. لازم تتحط الأول (apiKey / appId).</p>
+    <form id="login-form" novalidate>
+      <label class="field"><span>الإيميل</span>
+        <input class="input" id="login-email" type="email" dir="ltr" autocomplete="username" inputmode="email" placeholder="owner@example.com">
+      </label>
+      <label class="field"><span>الباسورد</span>
+        <input class="input" id="login-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <p class="error" id="login-error" hidden></p>
+      <button class="btn primary" type="submit" id="login-btn">دخول</button>
+    </form>
+    <button class="btn ghost small" type="button" id="reset-btn">نسيت الباسورد؟</button>
+    <p class="hint tiny" id="reset-msg" hidden></p>
+    <p class="hint tiny">الحساب بيتعمل مرة واحدة من Firebase Console: قسم Authentication، تبويب Users، زر Add user.</p>
+  </div>
+</div>
+
+<div id="app-view" hidden>
+  <header class="app-header">
+    <div class="app-header-text">
+      <div class="app-title">لوحة تحكم بيتزا باريس</div>
+      <div class="app-sub" id="user-email"></div>
+    </div>
+    <button class="btn ghost tiny" id="logout-btn" type="button">خروج</button>
+  </header>
+  <div class="net-bar" id="net-bar" hidden>مفيش اتصال بالإنترنت — التعديلات مش هتوصل للمنيو.</div>
+
+  <main>
+    <section class="panel" id="panel-items">
+      <div class="panel-head">
+        <h2>الأصناف</h2>
+        <button class="btn primary small" id="add-item-btn" type="button">+ صنف جديد</button>
+      </div>
+      <div class="toolbar">
+        <input class="input" id="item-search" type="search" placeholder="دور على صنف…">
+        <select class="input" id="item-filter"></select>
+      </div>
+      <p class="hint tiny" id="items-count"></p>
+      <div class="list" id="items-list"></div>
+    </section>
+
+    <section class="panel" id="panel-offers" hidden>
+      <div class="panel-head">
+        <h2>العروض</h2>
+        <button class="btn primary small" id="add-offer-btn" type="button">+ عرض جديد</button>
+      </div>
+      <p class="hint">العرض بيظهر فوق المنيو على طول. لو حطيت تاريخ انتهاء بيختفي لوحده بعده.</p>
+      <div class="list" id="offers-list"></div>
+    </section>
+
+    <section class="panel" id="panel-settings" hidden>
+      <h2>الإعدادات</h2>
+      <form id="settings-form" style="margin-top:14px">
+        <label class="field"><span>اسم المطعم</span><input class="input" id="set-name" type="text" placeholder="بيتزا باريس"></label>
+        <label class="field"><span>رقم واتساب الطلبات (بكود الدولة، بدون +)</span><input class="input" id="set-whatsapp" type="tel" dir="ltr" placeholder="201150885717"></label>
+        <label class="field"><span>السطر الصغير تحت الاسم</span><input class="input" id="set-tagline" type="text" placeholder="حدائق حلوان · بيتزا · كريب · ساندوتش"></label>
+        <label class="field"><span>العنوان</span><input class="input" id="set-address" type="text" placeholder="٦ شارع جمال عبدالناصر، حدائق حلوان"></label>
+        <div class="row2">
+          <label class="field"><span>يفتح الساعة</span><input class="input" id="set-open" type="number" min="0" max="23" placeholder="0"></label>
+          <label class="field"><span>يقفل الساعة</span><input class="input" id="set-close" type="number" min="0" max="24" placeholder="24"></label>
+        </div>
+        <button class="btn primary block" type="submit">حفظ الإعدادات</button>
+      </form>
+
+      <hr class="sep">
+      <h3>قسم جديد</h3>
+      <p class="hint tiny">زي «مشروبات» أو «كومبو».</p>
+      <div class="row3">
+        <input class="input" id="new-cat-name" type="text" placeholder="اسم القسم">
+        <select class="input" id="new-cat-icon"></select>
+        <button class="btn secondary small" id="add-cat-btn" type="button">إضافة</button>
+      </div>
+
+      <hr class="sep">
+      <h3>استيراد المنيو الأساسي</h3>
+      <p class="hint">بيحط الـ١٤٩ صنف والأقسام الـ١٤ اللي في <code>seed.json</code> جوه الداتابيز. لو شغلته تاني بيكتب فوقهم من غير ما يكرر، فمش بيضيع أي تعديل عملته.</p>
+      <button class="btn secondary" id="import-btn" type="button">استيراد من seed.json</button>
+      <p class="hint tiny" id="import-status" hidden></p>
+
+      <hr class="sep">
+      <details>
+        <summary>إعدادات Firebase (للمطوّر)</summary>
+        <p class="hint tiny">القواعد دي بتتحط في تبويب Rules جوه Firestore. نفسها موجودة في تعليق أول الملف.</p>
+        <pre id="rules-pre"></pre>
+      </details>
+      <p class="hint tiny">لازم تفعّل الدخول بالإيميل والباسورد من Firebase Console: قسم Authentication، تبويب Sign-in method، وشغّل Email/Password.</p>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab is-active" data-tab="items" type="button">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg></span>
+      <span>الأصناف</span>
+    </button>
+    <button class="tab" data-tab="offers" type="button">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"></circle></svg></span>
+      <span>العروض</span>
+    </button>
+    <button class="tab" data-tab="settings" type="button">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"></path><circle cx="4" cy="12" r="2"></circle><circle cx="12" cy="10" r="2"></circle><circle cx="20" cy="14" r="2"></circle></svg></span>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <div class="sheet" id="item-sheet" hidden>
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3 id="item-sheet-title">صنف جديد</h3>
+        <button class="icon-btn" id="item-sheet-close" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="item-form" novalidate>
+        <label class="field"><span>اسم الصنف</span><input class="input" id="item-name" type="text" placeholder="مثال: Cheese Burger"></label>
+        <label class="field"><span>القسم</span><select class="input" id="item-cat"></select></label>
+        <label class="field"><span>المكونات (اختياري)</span><textarea class="input" id="item-desc" rows="3" placeholder="المكونات اللي جوه البيتزا أو الساندوتش…"></textarea></label>
+        <label class="field"><span>لينك صورة (اختياري)</span><input class="input" id="item-img" type="url" dir="ltr" placeholder="https://…"></label>
+        <div class="field">
+          <span>الأسعار</span>
+          <div class="variant-rows" id="variant-rows"></div>
+          <button class="btn ghost small" id="add-variant-btn" type="button">+ سعر تاني (مثلاً وسط / صغير)</button>
+        </div>
+        <label class="switch-row"><span>متاح للبيع</span><input type="checkbox" class="switch" id="item-available" checked></label>
+        <p class="error" id="item-error" hidden></p>
+        <div class="sheet-actions">
+          <button class="btn primary" type="submit" id="item-save-btn">حفظ</button>
+          <button class="btn danger" id="item-delete-btn" type="button" hidden>حذف الصنف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="sheet" id="offer-sheet" hidden>
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3 id="offer-sheet-title">عرض جديد</h3>
+        <button class="icon-btn" id="offer-sheet-close" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="offer-form" novalidate>
+        <label class="field"><span>عنوان العرض</span><input class="input" id="offer-title" type="text" placeholder="مثال: عرض الجمعة"></label>
+        <label class="field"><span>نص العرض</span><textarea class="input" id="offer-text" rows="3" placeholder="مثال: أي بيتزا كبيرة + مشروب بـ١٠٠ جنيه"></textarea></label>
+        <label class="field"><span>ينتهي يوم (اختياري)</span><input class="input" id="offer-expires" type="date"></label>
+        <label class="switch-row"><span>العرض شغال</span><input type="checkbox" class="switch" id="offer-active" checked></label>
+        <p class="error" id="offer-error" hidden></p>
+        <div class="sheet-actions">
+          <button class="btn primary" type="submit" id="offer-save-btn">حفظ</button>
+          <button class="btn danger" id="offer-delete-btn" type="button" hidden>حذف العرض</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, Timestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import {
+    getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  // إعدادات Firebase موجودة في أول الملف (window.PARIS_FIREBASE_CONFIG).
+  const firebaseConfig = window.PARIS_FIREBASE_CONFIG || {};
+
+  const configured = !/PASTE_/.test(firebaseConfig.apiKey + firebaseConfig.messagingSenderId + firebaseConfig.appId);
+
+  let app = null, db = null, auth = null;
+  if (configured) {
+    try {
+      app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      auth = getAuth(app);
+    } catch (error) {
+      console.error("[Paris admin] فشل تهيئة Firebase", error);
+    }
+  } else {
+    console.info("[Paris admin] إعدادات Firebase لسه PASTE_ — الصفحة بتفتح شاشة الدخول بس لحد ما تحط القيم.");
+  }
+
+  const ICON_CHOICES = [
+    { value: "pizza", label: "بيتزا" },
+    { value: "sandwich", label: "ساندويتش / فينو" },
+    { value: "crepe", label: "كريب" },
+    { value: "pasta", label: "مكرونة" },
+    { value: "hawawshi", label: "جواوشي" },
+    { value: "burger", label: "برجر" },
+    { value: "fries", label: "فرايز" },
+    { value: "sauce", label: "صوص / متبلات" },
+    { value: "drink", label: "مشروبات" }
+  ];
+
+  const RULES_TEXT = [
+    "rules_version = '2';",
+    "service cloud.firestore {",
+    "  match /databases/{database}/documents {",
+    "    match /settings/{docId}   { allow read: if true; allow write: if request.auth != null; }",
+    "    match /categories/{docId} { allow read: if true; allow write: if request.auth != null; }",
+    "    match /items/{docId}      { allow read: if true; allow write: if request.auth != null; }",
+    "    match /offers/{docId}     { allow read: if true; allow write: if request.auth != null; }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  const S = { items: [], categories: [], offers: [], settings: {} };
+  let currentUser = null;
+  let unsubs = [];
+  let editingItemId = null;
+  let editingOfferId = null;
+  let toastTimer = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+    ));
+  }
+
+  function toast(message, isError) {
+    const node = $("toast");
+    node.textContent = message;
+    node.classList.toggle("is-error", !!isError);
+    node.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { node.hidden = true; }, 2600);
+  }
+
+  const money = (value) => (Number(value) || 0) + " ج.م";
+
+  function catById(id) {
+    return S.categories.find((cat) => cat.id === id) || null;
+  }
+
+  function catOrder(id) {
+    const cat = catById(id);
+    return cat && cat.order != null ? cat.order : 9999;
+  }
+
+  function toDate(value) {
+    if (!value) return null;
+    if (typeof value.toDate === "function") return value.toDate();
+    if (value instanceof Date) return value;
+    if (typeof value === "object" && typeof value.seconds === "number") return new Date(value.seconds * 1000);
+    const parsed = new Date(value);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  function dateInputValue(value) {
+    const date = toDate(value);
+    if (!date) return "";
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return date.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function showSheet(node) {
+    node.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function hideSheet(node) {
+    node.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  /* ---------------- الدخول والخروج ---------------- */
+
+  function loginErrorText(error) {
+    const code = (error && error.code) || "";
+    if (code === "auth/invalid-email") return "الإيميل مش مكتوب صح.";
+    if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") return "الإيميل أو الباسورد غلط.";
+    if (code === "auth/too-many-requests") return "محاولات كتير. استنى دقيقة وجرب تاني.";
+    if (code === "auth/network-request-failed") return "مفيش اتصال بالإنترنت.";
+    if (code === "auth/operation-not-allowed") return "لازم تفعّل Email/Password من Firebase Console ← Authentication ← Sign-in method.";
+    if (code === "auth/invalid-api-key" || code === "auth/api-key-not-valid") return "إعدادات Firebase في أول الملف مش مظبوطة (apiKey).";
+    return "مش عارف أدخّلك دلوقتي. جرب تاني. (" + (code || "خطأ") + ")";
+  }
+
+  $("login-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const errorNode = $("login-error");
+    errorNode.hidden = true;
+    const email = $("login-email").value.trim();
+    const password = $("login-pass").value;
+    if (!email || !password) {
+      errorNode.textContent = "اكتب الإيميل والباسورد.";
+      errorNode.hidden = false;
+      return;
+    }
+    if (!auth || !configured) {
+      errorNode.textContent = "إعدادات Firebase ناقصة في أول الملف. لازم تتحط الأول.";
+      errorNode.hidden = false;
+      return;
+    }
+    const button = $("login-btn");
+    button.disabled = true;
+    button.textContent = "بيدخل…";
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      $("login-pass").value = "";
+    } catch (error) {
+      errorNode.textContent = loginErrorText(error);
+      errorNode.hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = "دخول";
+    }
+  });
+
+  $("reset-btn").addEventListener("click", async () => {
+    const node = $("reset-msg");
+    const email = $("login-email").value.trim();
+    node.hidden = false;
+    if (!email) { node.textContent = "اكتب الإيميل الأول وبعدين دوس."; return; }
+    if (!auth || !configured) { node.textContent = "إعدادات Firebase ناقصة في أول الملف."; return; }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      node.textContent = "بعتنالك لينك تغيير الباسورد على " + email + ". بص في الإنبوكس والسبام.";
+    } catch (error) {
+      node.textContent = loginErrorText(error);
+    }
+  });
+
+  $("logout-btn").addEventListener("click", async () => {
+    if (!auth) return;
+    await signOut(auth);
+  });
+
+  function onUser(user) {
+    currentUser = user;
+    $("login-view").hidden = !!user;
+    $("app-view").hidden = !user;
+    if (user) {
+      $("user-email").textContent = user.email || "";
+      startListeners();
+    } else {
+      stopListeners();
+    }
+  }
+
+  function startListeners() {
+    if (!db || unsubs.length) return;
+    const fail = (what) => (error) => {
+      console.warn("[Paris admin] فشل تحميل " + what, error && error.code);
+      toast("مش عارف أقرا " + what + " من الداتابيز.", true);
+    };
+    unsubs = [
+      onSnapshot(collection(db, "paris_categories"), (snap) => {
+        S.categories = snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id }))
+          .sort((a, b) => (a.order == null ? 9999 : a.order) - (b.order == null ? 9999 : b.order));
+        renderItemFilters();
+        renderItems();
+      }, fail("الأقسام")),
+      onSnapshot(collection(db, "paris_items"), (snap) => {
+        S.items = snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id }));
+        renderItems();
+      }, fail("الأصناف")),
+      onSnapshot(collection(db, "paris_offers"), (snap) => {
+        S.offers = snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id }));
+        renderOffers();
+      }, fail("العروض")),
+      onSnapshot(doc(db, "paris_settings", "restaurant"), (snap) => {
+        S.settings = snap.exists() ? snap.data() : {};
+        fillSettings();
+      }, fail("الإعدادات"))
+    ];
+  }
+
+  function stopListeners() {
+    unsubs.forEach((unsub) => { try { unsub(); } catch (error) {} });
+    unsubs = [];
+  }
+
+  /* ---------------- التبويبات ---------------- */
+
+  document.querySelectorAll(".tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((other) => other.classList.toggle("is-active", other === tab));
+      ["items", "offers", "settings"].forEach((name) => {
+        $("panel-" + name).hidden = name !== tab.dataset.tab;
+      });
+      window.scrollTo({ top: 0 });
+    });
+  });
+
+  /* ---------------- الأصناف ---------------- */
+
+  function renderItemFilters() {
+    const select = $("item-filter");
+    const current = select.value || "all";
+    const options = ['<option value="all">كل الأقسام</option>'].concat(
+      S.categories.map((cat) => '<option value="' + esc(cat.id) + '">' + esc(cat.name) + "</option>")
+    );
+    select.innerHTML = options.join("");
+    select.value = S.categories.some((cat) => cat.id === current) ? current : "all";
+  }
+
+  function fillCategorySelect(select, selectedId) {
+    if (!S.categories.length) {
+      select.innerHTML = '<option value="">استورد المنيو الأول من الإعدادات</option>';
+      return;
+    }
+    select.innerHTML = S.categories.map((cat) =>
+      '<option value="' + esc(cat.id) + '">' + esc(cat.name) + "</option>"
+    ).join("");
+    if (selectedId) select.value = selectedId;
+  }
+
+  function priceLabel(item) {
+    const prices = (item.variants || []).map((variant) => Number(variant.price) || 0);
+    if (!prices.length) return "بدون سعر";
+    const min = Math.min.apply(null, prices);
+    const max = Math.max.apply(null, prices);
+    return min === max ? money(min) : money(min) + " لـ " + money(max);
+  }
+
+  function itemRow(item) {
+    const cat = catById(item.catId);
+    const off = item.available === false;
+    return '<div class="item-row' + (off ? " is-off" : "") + '" data-edit-item="' + esc(item.id) + '">' +
+      '<div class="item-main">' +
+        '<div class="item-name">' + esc(item.name) + "</div>" +
+        '<div class="item-meta">' + esc(cat ? cat.name : "بدون قسم") + " · " + priceLabel(item) +
+          (off ? " · مش متاح" : "") + "</div>" +
+      "</div>" +
+      '<span class="switch-wrap"><input type="checkbox" class="switch" data-toggle-item="' + esc(item.id) + '"' +
+        (off ? "" : " checked") + ' aria-label="متاح للبيع"></span>' +
+    "</div>";
+  }
+
+  function renderItems() {
+    const list = $("items-list");
+    if (!list) return;
+    const term = $("item-search").value.trim().toLowerCase();
+    const filter = $("item-filter").value || "all";
+    let rows = S.items.slice();
+    if (filter !== "all") rows = rows.filter((item) => item.catId === filter);
+    if (term) {
+      rows = rows.filter((item) =>
+        String(item.name || "").toLowerCase().indexOf(term) >= 0 ||
+        String(item.desc || "").toLowerCase().indexOf(term) >= 0
+      );
+    }
+    rows.sort((a, b) => catOrder(a.catId) - catOrder(b.catId) ||
+      (a.order == null ? 9999 : a.order) - (b.order == null ? 9999 : b.order) ||
+      String(a.name || "").localeCompare(String(b.name || ""), "ar"));
+
+    list.innerHTML = rows.length
+      ? rows.map(itemRow).join("")
+      : '<p class="empty">مفيش أصناف هنا. دوس «+ صنف جديد» أو استورد المنيو من تبويب الإعدادات.</p>';
+
+    $("items-count").textContent = S.items.length
+      ? "الإجمالي " + S.items.length + " صنف · ظاهر " + rows.length
+      : "";
+  }
+
+  $("item-search").addEventListener("input", renderItems);
+  $("item-filter").addEventListener("change", renderItems);
+
+  $("items-list").addEventListener("change", async (event) => {
+    const toggle = event.target.closest("[data-toggle-item]");
+    if (!toggle) return;
+    const id = toggle.getAttribute("data-toggle-item");
+    const value = toggle.checked;
+    try {
+      await updateDoc(doc(db, "paris_items", id), { available: value, updatedAt: Timestamp.now() });
+      toast(value ? "الصنف بقى متاح" : "الصنف اتقفل ومش هيظهر للعملاء");
+    } catch (error) {
+      console.error(error);
+      toast("مش عارف أحفظ التعديل. جرب تاني.", true);
+      renderItems();
+    }
+  });
+
+  $("items-list").addEventListener("click", (event) => {
+    if (event.target.closest(".switch-wrap")) return;
+    const row = event.target.closest("[data-edit-item]");
+    if (row) openItemSheet(row.getAttribute("data-edit-item"));
+  });
+
+  function variantRow(variant) {
+    const row = document.createElement("div");
+    row.className = "variant-row";
+    row.setAttribute("data-variant-row", "");
+    row.innerHTML =
+      '<input class="input v-label" type="text" placeholder="الحجم (سنجل، دبل…)" value="' + esc(variant && variant.label) + '">' +
+      '<input class="input v-price" type="number" inputmode="numeric" min="0" step="1" placeholder="السعر" value="' +
+        esc(variant && variant.price != null ? variant.price : "") + '">' +
+      '<button class="icon-btn v-del" type="button" aria-label="حذف السعر">✕</button>';
+    row.querySelector(".v-del").addEventListener("click", () => {
+      if ($("variant-rows").children.length <= 1) {
+        row.querySelector(".v-label").value = "";
+        row.querySelector(".v-price").value = "";
+        return;
+      }
+      row.remove();
+    });
+    return row;
+  }
+
+  function renderVariantRows(variants) {
+    const wrap = $("variant-rows");
+    wrap.innerHTML = "";
+    (variants && variants.length ? variants : [{ label: "", price: "" }]).forEach((variant) => {
+      wrap.appendChild(variantRow(variant));
+    });
+  }
+
+  function readVariants() {
+    return Array.prototype.map.call($("variant-rows").querySelectorAll("[data-variant-row]"), (row) => ({
+      label: row.querySelector(".v-label").value.trim(),
+      price: Number(row.querySelector(".v-price").value)
+    })).filter((variant) => variant.label || variant.price);
+  }
+
+  $("add-variant-btn").addEventListener("click", () => {
+    $("variant-rows").appendChild(variantRow({ label: "", price: "" }));
+  });
+
+  function openItemSheet(id) {
+    editingItemId = id || null;
+    const item = id ? S.items.find((row) => row.id === id) : null;
+    $("item-sheet-title").textContent = item ? "تعديل صنف" : "صنف جديد";
+    $("item-name").value = item ? item.name || "" : "";
+    $("item-desc").value = item ? item.desc || "" : "";
+    $("item-img").value = item ? item.img || "" : "";
+    $("item-available").checked = item ? item.available !== false : true;
+    const preset = $("item-filter").value !== "all" ? $("item-filter").value : (S.categories[0] || {}).id;
+    fillCategorySelect($("item-cat"), item ? item.catId : preset);
+    renderVariantRows(item ? item.variants : [{ label: "", price: "" }]);
+    $("item-delete-btn").hidden = !item;
+    $("item-error").hidden = true;
+    showSheet($("item-sheet"));
+  }
+
+  $("add-item-btn").addEventListener("click", () => openItemSheet(null));
+  $("item-sheet-close").addEventListener("click", () => hideSheet($("item-sheet")));
+  $("item-sheet").addEventListener("click", (event) => {
+    if (event.target === $("item-sheet")) hideSheet($("item-sheet"));
+  });
+
+  function itemError(message) {
+    const node = $("item-error");
+    node.textContent = message;
+    node.hidden = false;
+  }
+
+  $("item-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    $("item-error").hidden = true;
+    const name = $("item-name").value.trim();
+    if (!name) return itemError("اكتب اسم الصنف.");
+    const catId = $("item-cat").value;
+    if (!catId) return itemError("اختار القسم. لو مفيش أقسام، استورد المنيو من الإعدادات الأول.");
+    const variants = readVariants();
+    if (!variants.length) return itemError("حط سعر واحد على الأقل.");
+    if (variants.some((variant) => !(variant.price > 0))) return itemError("كل سعر لازم يكون رقم أكبر من صفر.");
+
+    const data = {
+      catId: catId,
+      name: name,
+      desc: $("item-desc").value.trim(),
+      img: $("item-img").value.trim(),
+      available: $("item-available").checked,
+      variants: variants,
+      updatedAt: Timestamp.now()
+    };
+
+    const button = $("item-save-btn");
+    button.disabled = true;
+    button.textContent = "بيحفظ…";
+    try {
+      if (editingItemId) {
+        await updateDoc(doc(db, "paris_items", editingItemId), data);
+        toast("تم حفظ التعديل");
+      } else {
+        const sameCat = S.items.filter((item) => item.catId === catId);
+        const nextOrder = sameCat.reduce((max, item) => Math.max(max, Number(item.order) || 0), 0) + 1;
+        data.order = nextOrder;
+        data.createdAt = Timestamp.now();
+        await setDoc(doc(collection(db, "paris_items")), data);
+        toast("تمت إضافة الصنف");
+      }
+      hideSheet($("item-sheet"));
+    } catch (error) {
+      console.error(error);
+      itemError("مش عارف أحفظ. اتأكد إنك متصل وإن الحساب عنده صلاحية كتابة.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "حفظ";
+    }
+  });
+
+  $("item-delete-btn").addEventListener("click", async () => {
+    if (!editingItemId) return;
+    const item = S.items.find((row) => row.id === editingItemId);
+    if (!confirm("هتحذف «" + (item ? item.name : "الصنف") + "» نهائيًا. تكمل؟")) return;
+    try {
+      await deleteDoc(doc(db, "paris_items", editingItemId));
+      hideSheet($("item-sheet"));
+      toast("تم حذف الصنف");
+    } catch (error) {
+      console.error(error);
+      itemError("مش عارف أحذف الصنف. جرب تاني.");
+    }
+  });
+
+  /* ---------------- العروض ---------------- */
+
+  function offerRow(offer) {
+    const off = offer.active === false;
+    const expires = toDate(offer.expiresAt);
+    const meta = [];
+    if (expires) meta.push("لحد " + expires.toLocaleDateString("ar-EG", { day: "numeric", month: "long" }));
+    if (off) meta.push("متوقف دلوقتي");
+    return '<div class="item-row' + (off ? " is-off" : "") + '" data-edit-offer="' + esc(offer.id) + '">' +
+      '<div class="item-main">' +
+        '<div class="item-name">' + esc(offer.title || "عرض") + "</div>" +
+        '<div class="item-text">' + esc(offer.text || "") + "</div>" +
+        (meta.length ? '<div class="item-meta" style="margin-top:6px">' + esc(meta.join(" · ")) + "</div>" : "") +
+      "</div>" +
+      '<span class="switch-wrap"><input type="checkbox" class="switch" data-toggle-offer="' + esc(offer.id) + '"' +
+        (off ? "" : " checked") + ' aria-label="العرض شغال"></span>' +
+    "</div>";
+  }
+
+  function renderOffers() {
+    const list = $("offers-list");
+    if (!list) return;
+    const rows = S.offers.slice().sort((a, b) => {
+      const left = toDate(a.createdAt);
+      const right = toDate(b.createdAt);
+      return (right ? right.getTime() : 0) - (left ? left.getTime() : 0);
+    });
+    list.innerHTML = rows.length
+      ? rows.map(offerRow).join("")
+      : '<p class="empty">مفيش عروض دلوقتي. دوس «+ عرض جديد» واكتب العرض.</p>';
+  }
+
+  $("offers-list").addEventListener("change", async (event) => {
+    const toggle = event.target.closest("[data-toggle-offer]");
+    if (!toggle) return;
+    const id = toggle.getAttribute("data-toggle-offer");
+    const value = toggle.checked;
+    try {
+      await updateDoc(doc(db, "paris_offers", id), { active: value, updatedAt: Timestamp.now() });
+      toast(value ? "العرض اشتغل" : "العرض اتوقف");
+    } catch (error) {
+      console.error(error);
+      toast("مش عارف أحفظ التعديل. جرب تاني.", true);
+      renderOffers();
+    }
+  });
+
+  $("offers-list").addEventListener("click", (event) => {
+    if (event.target.closest(".switch-wrap")) return;
+    const row = event.target.closest("[data-edit-offer]");
+    if (row) openOfferSheet(row.getAttribute("data-edit-offer"));
+  });
+
+  function openOfferSheet(id) {
+    editingOfferId = id || null;
+    const offer = id ? S.offers.find((row) => row.id === id) : null;
+    $("offer-sheet-title").textContent = offer ? "تعديل عرض" : "عرض جديد";
+    $("offer-title").value = offer ? offer.title || "" : "";
+    $("offer-text").value = offer ? offer.text || "" : "";
+    $("offer-expires").value = offer ? dateInputValue(offer.expiresAt) : "";
+    $("offer-active").checked = offer ? offer.active !== false : true;
+    $("offer-delete-btn").hidden = !offer;
+    $("offer-error").hidden = true;
+    showSheet($("offer-sheet"));
+  }
+
+  $("add-offer-btn").addEventListener("click", () => openOfferSheet(null));
+  $("offer-sheet-close").addEventListener("click", () => hideSheet($("offer-sheet")));
+  $("offer-sheet").addEventListener("click", (event) => {
+    if (event.target === $("offer-sheet")) hideSheet($("offer-sheet"));
+  });
+
+  function offerError(message) {
+    const node = $("offer-error");
+    node.textContent = message;
+    node.hidden = false;
+  }
+
+  $("offer-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    $("offer-error").hidden = true;
+    const text = $("offer-text").value.trim();
+    if (!text) return offerError("اكتب نص العرض.");
+    const dateValue = $("offer-expires").value;
+
+    const data = {
+      title: $("offer-title").value.trim(),
+      text: text,
+      expiresAt: dateValue ? Timestamp.fromDate(new Date(dateValue + "T23:59:59")) : null,
+      active: $("offer-active").checked,
+      updatedAt: Timestamp.now()
+    };
+
+    const button = $("offer-save-btn");
+    button.disabled = true;
+    button.textContent = "بيحفظ…";
+    try {
+      if (editingOfferId) {
+        await updateDoc(doc(db, "paris_offers", editingOfferId), data);
+        toast("تم حفظ العرض");
+      } else {
+        data.createdAt = Timestamp.now();
+        await setDoc(doc(collection(db, "paris_offers")), data);
+        toast("العرض اتنشر");
+      }
+      hideSheet($("offer-sheet"));
+    } catch (error) {
+      console.error(error);
+      offerError("مش عارف أحفظ العرض. اتأكد إنك متصل.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "حفظ";
+    }
+  });
+
+  $("offer-delete-btn").addEventListener("click", async () => {
+    if (!editingOfferId) return;
+    if (!confirm("هتحذف العرض نهائيًا. تكمل؟")) return;
+    try {
+      await deleteDoc(doc(db, "paris_offers", editingOfferId));
+      hideSheet($("offer-sheet"));
+      toast("تم حذف العرض");
+    } catch (error) {
+      console.error(error);
+      offerError("مش عارف أحذف العرض. جرب تاني.");
+    }
+  });
+
+  /* ---------------- الإعدادات ---------------- */
+
+  function fillSettings() {
+    const settings = S.settings || {};
+    $("set-name").value = settings.name || "";
+    $("set-whatsapp").value = settings.whatsapp || "";
+    $("set-open").value = settings.openHour != null ? settings.openHour : "";
+    $("set-close").value = settings.closeHour != null ? settings.closeHour : "";
+    $("set-tagline").value = settings.tagline || "";
+    $("set-address").value = settings.address || "";
+  }
+
+  $("settings-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = {
+      name: $("set-name").value.trim(),
+      whatsapp: $("set-whatsapp").value.trim().replace(/[^0-9]/g, ""),
+      openHour: Number($("set-open").value || 0),
+      closeHour: Number($("set-close").value || 0),
+      tagline: $("set-tagline").value.trim(),
+      address: $("set-address").value.trim(),
+      updatedAt: Timestamp.now()
+    };
+    if (!data.name) return toast("اكتب اسم المطعم.", true);
+    try {
+      await setDoc(doc(db, "paris_settings", "restaurant"), data, { merge: true });
+      toast("تم حفظ الإعدادات");
+    } catch (error) {
+      console.error(error);
+      toast("مش عارف أحفظ الإعدادات. جرب تاني.", true);
+    }
+  });
+
+  $("add-cat-btn").addEventListener("click", async () => {
+    const name = $("new-cat-name").value.trim();
+    if (!name) return toast("اكتب اسم القسم.", true);
+    const nextOrder = S.categories.reduce((max, cat) => Math.max(max, Number(cat.order) || 0), 0) + 1;
+    try {
+      await setDoc(doc(collection(db, "paris_categories")), {
+        name: name,
+        emoji: $("new-cat-icon").value,
+        order: nextOrder,
+        available: true,
+        createdAt: Timestamp.now()
+      });
+      $("new-cat-name").value = "";
+      toast("تمت إضافة القسم");
+    } catch (error) {
+      console.error(error);
+      toast("مش عارف أضيف القسم. جرب تاني.", true);
+    }
+  });
+
+  $("import-btn").addEventListener("click", async () => {
+    if (!confirm("هيتم كتابة الأقسام والأصناف الأساسية (١٤٩ صنف في ١٤ قسم) في الداتابيز. تكمل؟")) return;
+    const status = $("import-status");
+    const button = $("import-btn");
+    status.hidden = false;
+    status.textContent = "بيستورد…";
+    button.disabled = true;
+    try {
+      const response = await fetch("./seed.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("مفيش ملف seed.json جنب admin.html");
+      const seed = await response.json();
+      const total = (seed.categories || []).length + (seed.items || []).length + 1;
+      let done = 0;
+      const tick = () => { done += 1; status.textContent = "بيستورد… " + done + " من " + total; };
+
+      for (const category of seed.categories || []) {
+        const { id, ...data } = category;
+        await setDoc(doc(db, "paris_categories", id), data, { merge: true });
+        tick();
+      }
+      for (const item of seed.items || []) {
+        const { id, ...data } = item;
+        await setDoc(doc(db, "paris_items", id), data, { merge: true });
+        tick();
+      }
+      if (seed.settings) {
+        const { id, ...data } = seed.settings;
+        await setDoc(doc(db, "paris_settings", id || "restaurant"), data, { merge: true });
+        tick();
+      }
+      status.textContent = "خلص. " + done + " مستند اتكتبوا في الداتابيز.";
+      toast("المنيو اتحمّل في الداتابيز");
+    } catch (error) {
+      console.error(error);
+      status.textContent = "الاستيراد فشل: " + (error && error.message ? error.message : error);
+      toast("الاستيراد فشل", true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  /* ---------------- التشغيل ---------------- */
+
+  $("rules-pre").textContent = RULES_TEXT;
+  $("new-cat-icon").innerHTML = ICON_CHOICES.map((choice) =>
+    '<option value="' + esc(choice.value) + '">' + esc(choice.label) + "</option>"
+  ).join("");
+
+  if (!configured) $("config-warning").hidden = false;
+
+  renderItemFilters();
+  renderItems();
+  renderOffers();
+  fillSettings();
+
+  window.addEventListener("offline", () => { $("net-bar").hidden = false; });
+  window.addEventListener("online", () => { $("net-bar").hidden = true; });
+  if (!navigator.onLine) $("net-bar").hidden = false;
+
+  if (auth) {
+    onAuthStateChanged(auth, onUser);
+  } else {
+    $("login-view").hidden = false;
+    $("app-view").hidden = true;
+  }
+</script>
+</body>
+</html>

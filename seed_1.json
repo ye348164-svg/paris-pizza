@@ -1,0 +1,2884 @@
+{
+  "project": "paris-pizza",
+  "generatedAt": "2026-12-16",
+  "howToImport": "Import from admin.html -> tab \"الإعدادات\" -> \"استيراد من seed.json\", or add each document by hand in Firebase Console. Document IDs are fixed so importing twice overwrites instead of duplicating.",
+  "settings": {
+    "id": "restaurant",
+    "name": "بيتزا باريس",
+    "whatsapp": "201150885717",
+    "openHour": 0,
+    "closeHour": 24,
+    "address": "٦ شارع جمال عبدالناصر، حدائق حلوان",
+    "tagline": "حدائق حلوان · بيتزا · كريب · ساندوتش"
+  },
+  "categories": [
+    {
+      "id": "pizza",
+      "name": "بيتزا",
+      "emoji": "pizza",
+      "order": 1,
+      "available": true
+    },
+    {
+      "id": "fino",
+      "name": "سندوتشات فينو",
+      "emoji": "sandwich",
+      "order": 2,
+      "available": true
+    },
+    {
+      "id": "crepe-meat",
+      "name": "كريب لحوم",
+      "emoji": "crepe",
+      "order": 3,
+      "available": true
+    },
+    {
+      "id": "crepe-chicken",
+      "name": "كريب فراخ",
+      "emoji": "crepe",
+      "order": 4,
+      "available": true
+    },
+    {
+      "id": "crepe-cheese",
+      "name": "كريب جبنة",
+      "emoji": "crepe",
+      "order": 5,
+      "available": true
+    },
+    {
+      "id": "crepe-sweet",
+      "name": "كريب حلو",
+      "emoji": "crepe",
+      "order": 6,
+      "available": true
+    },
+    {
+      "id": "souri",
+      "name": "سوري",
+      "emoji": "sandwich",
+      "order": 7,
+      "available": true
+    },
+    {
+      "id": "pasta",
+      "name": "مكرونة",
+      "emoji": "pasta",
+      "order": 8,
+      "available": true
+    },
+    {
+      "id": "hawawshi",
+      "name": "جواوشي",
+      "emoji": "hawawshi",
+      "order": 9,
+      "available": true
+    },
+    {
+      "id": "burger",
+      "name": "برجر",
+      "emoji": "burger",
+      "order": 10,
+      "available": true
+    },
+    {
+      "id": "fries",
+      "name": "سوبر فرايز",
+      "emoji": "fries",
+      "order": 11,
+      "available": true
+    },
+    {
+      "id": "dips",
+      "name": "متبلات",
+      "emoji": "sauce",
+      "order": 12,
+      "available": true
+    },
+    {
+      "id": "extras",
+      "name": "إضافات",
+      "emoji": "sauce",
+      "order": 13,
+      "available": true
+    },
+    {
+      "id": "drinks",
+      "name": "مشروبات",
+      "emoji": "drink",
+      "order": 14,
+      "available": true
+    }
+  ],
+  "items": [
+    {
+      "id": "pizza-01",
+      "catId": "pizza",
+      "name": "بيتزا مارجريتا",
+      "desc": "",
+      "imgKey": "pizza|0",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 150
+        },
+        {
+          "label": "وسط",
+          "price": 115
+        },
+        {
+          "label": "صغير",
+          "price": 80
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "pizza-02",
+      "catId": "pizza",
+      "name": "بيتزا جبنة",
+      "desc": "",
+      "imgKey": "pizza|1",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 150
+        },
+        {
+          "label": "وسط",
+          "price": 115
+        },
+        {
+          "label": "صغير",
+          "price": 80
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "pizza-03",
+      "catId": "pizza",
+      "name": "بيتزا خضروات",
+      "desc": "",
+      "imgKey": "pizza|2",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 155
+        },
+        {
+          "label": "وسط",
+          "price": 125
+        },
+        {
+          "label": "صغير",
+          "price": 80
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "pizza-04",
+      "catId": "pizza",
+      "name": "بيتزا ميكس جبن",
+      "desc": "",
+      "imgKey": "pizza|3",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 175
+        },
+        {
+          "label": "وسط",
+          "price": 140
+        },
+        {
+          "label": "صغير",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "pizza-05",
+      "catId": "pizza",
+      "name": "بيتزا فلاح فرش",
+      "desc": "",
+      "imgKey": "pizza|4",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "pizza-06",
+      "catId": "pizza",
+      "name": "بيتزا فلاح بانيه",
+      "desc": "",
+      "imgKey": "pizza|5",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "pizza-07",
+      "catId": "pizza",
+      "name": "بيتزا فلاح زنجر",
+      "desc": "",
+      "imgKey": "pizza|6",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 205
+        },
+        {
+          "label": "وسط",
+          "price": 155
+        },
+        {
+          "label": "صغير",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "pizza-08",
+      "catId": "pizza",
+      "name": "بيتزا شاورما فلاح",
+      "desc": "",
+      "imgKey": "pizza|7",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 8
+    },
+    {
+      "id": "pizza-09",
+      "catId": "pizza",
+      "name": "بيتزا رومي مدخن",
+      "desc": "",
+      "imgKey": "pizza|8",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 145
+        },
+        {
+          "label": "صغير",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 9
+    },
+    {
+      "id": "pizza-10",
+      "catId": "pizza",
+      "name": "بيتزا فلاح باربيكيو",
+      "desc": "",
+      "imgKey": "pizza|9",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 195
+        },
+        {
+          "label": "وسط",
+          "price": 155
+        },
+        {
+          "label": "صغير",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 10
+    },
+    {
+      "id": "pizza-11",
+      "catId": "pizza",
+      "name": "بيتزا سوبر كرانش",
+      "desc": "",
+      "imgKey": "pizza|10",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 160
+        },
+        {
+          "label": "صغير",
+          "price": 125
+        }
+      ],
+      "available": true,
+      "order": 11
+    },
+    {
+      "id": "pizza-12",
+      "catId": "pizza",
+      "name": "بيتزا فاهيتا فلاح",
+      "desc": "",
+      "imgKey": "pizza|11",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 12
+    },
+    {
+      "id": "pizza-13",
+      "catId": "pizza",
+      "name": "بيتزا شيش طاووق",
+      "desc": "",
+      "imgKey": "pizza|12",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 13
+    },
+    {
+      "id": "pizza-14",
+      "catId": "pizza",
+      "name": "بيتزا فراخ صوص رانش",
+      "desc": "",
+      "imgKey": "pizza|13",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 160
+        },
+        {
+          "label": "صغير",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 14
+    },
+    {
+      "id": "pizza-15",
+      "catId": "pizza",
+      "name": "بيتزا مشروم",
+      "desc": "",
+      "imgKey": "pizza|14",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 170
+        },
+        {
+          "label": "وسط",
+          "price": 140
+        },
+        {
+          "label": "صغير",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 15
+    },
+    {
+      "id": "pizza-16",
+      "catId": "pizza",
+      "name": "بيتزا سوسيس",
+      "desc": "",
+      "imgKey": "pizza|15",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 185
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 16
+    },
+    {
+      "id": "pizza-17",
+      "catId": "pizza",
+      "name": "بيتزا سجق",
+      "desc": "",
+      "imgKey": "pizza|16",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 185
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 17
+    },
+    {
+      "id": "pizza-18",
+      "catId": "pizza",
+      "name": "بيتزا لحمة مفرومة",
+      "desc": "",
+      "imgKey": "pizza|17",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 165
+        },
+        {
+          "label": "صغير",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 18
+    },
+    {
+      "id": "pizza-19",
+      "catId": "pizza",
+      "name": "بيتزا ميكس لحوم",
+      "desc": "",
+      "imgKey": "pizza|18",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 165
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 19
+    },
+    {
+      "id": "pizza-20",
+      "catId": "pizza",
+      "name": "بيتزا برجر باريس",
+      "desc": "",
+      "imgKey": "pizza|19",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 165
+        },
+        {
+          "label": "صغير",
+          "price": 110
+        }
+      ],
+      "available": true,
+      "order": 20
+    },
+    {
+      "id": "pizza-21",
+      "catId": "pizza",
+      "name": "بيتزا سلامي",
+      "desc": "",
+      "imgKey": "pizza|20",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 165
+        },
+        {
+          "label": "صغير",
+          "price": 105
+        }
+      ],
+      "available": true,
+      "order": 21
+    },
+    {
+      "id": "pizza-22",
+      "catId": "pizza",
+      "name": "بيتزا شاورما لحمة",
+      "desc": "",
+      "imgKey": "pizza|21",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 220
+        },
+        {
+          "label": "وسط",
+          "price": 180
+        },
+        {
+          "label": "صغير",
+          "price": 125
+        }
+      ],
+      "available": true,
+      "order": 22
+    },
+    {
+      "id": "pizza-23",
+      "catId": "pizza",
+      "name": "بيتزا بسطرمة",
+      "desc": "",
+      "imgKey": "pizza|22",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 205
+        },
+        {
+          "label": "وسط",
+          "price": 175
+        },
+        {
+          "label": "صغير",
+          "price": 110
+        }
+      ],
+      "available": true,
+      "order": 23
+    },
+    {
+      "id": "pizza-24",
+      "catId": "pizza",
+      "name": "بيتزا فاهيتا لحمة",
+      "desc": "",
+      "imgKey": "pizza|23",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 230
+        },
+        {
+          "label": "وسط",
+          "price": 185
+        },
+        {
+          "label": "صغير",
+          "price": 125
+        }
+      ],
+      "available": true,
+      "order": 24
+    },
+    {
+      "id": "pizza-25",
+      "catId": "pizza",
+      "name": "بيتزا هوت دوج مشروم",
+      "desc": "",
+      "imgKey": "pizza|24",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 195
+        },
+        {
+          "label": "وسط",
+          "price": 165
+        },
+        {
+          "label": "صغير",
+          "price": 110
+        }
+      ],
+      "available": true,
+      "order": 25
+    },
+    {
+      "id": "pizza-26",
+      "catId": "pizza",
+      "name": "بيتزا باريس شاورما وشيش وزنجر",
+      "desc": "",
+      "imgKey": "pizza|25",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 175
+        },
+        {
+          "label": "صغير",
+          "price": 125
+        }
+      ],
+      "available": true,
+      "order": 26
+    },
+    {
+      "id": "pizza-27",
+      "catId": "pizza",
+      "name": "بيتزا تونة",
+      "desc": "",
+      "imgKey": "pizza|26",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 175
+        }
+      ],
+      "available": true,
+      "order": 27
+    },
+    {
+      "id": "pizza-28",
+      "catId": "pizza",
+      "name": "بيتزا سوبر سوبريم",
+      "desc": "",
+      "imgKey": "pizza|27",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 175
+        },
+        {
+          "label": "صغير",
+          "price": 110
+        }
+      ],
+      "available": true,
+      "order": 28
+    },
+    {
+      "id": "pizza-29",
+      "catId": "pizza",
+      "name": "بيتزا نص ونص",
+      "desc": "",
+      "imgKey": "pizza|28",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 210
+        },
+        {
+          "label": "وسط",
+          "price": 175
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 29
+    },
+    {
+      "id": "pizza-30",
+      "catId": "pizza",
+      "name": "بيتزا ميكس مدخن",
+      "desc": "",
+      "imgKey": "pizza|29",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 175
+        },
+        {
+          "label": "صغير",
+          "price": 110
+        }
+      ],
+      "available": true,
+      "order": 30
+    },
+    {
+      "id": "fino-01",
+      "catId": "fino",
+      "name": "سندوتش فارد",
+      "desc": "",
+      "imgKey": "fino|0",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 150
+        },
+        {
+          "label": "وسط",
+          "price": 115
+        },
+        {
+          "label": "صغير",
+          "price": 80
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "fino-02",
+      "catId": "fino",
+      "name": "سندوتش سجق",
+      "desc": "",
+      "imgKey": "fino|1",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 150
+        },
+        {
+          "label": "وسط",
+          "price": 115
+        },
+        {
+          "label": "صغير",
+          "price": 80
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "fino-03",
+      "catId": "fino",
+      "name": "سندوتش سوسيس ميكسكان",
+      "desc": "",
+      "imgKey": "fino|2",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 155
+        },
+        {
+          "label": "وسط",
+          "price": 125
+        },
+        {
+          "label": "صغير",
+          "price": 80
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "fino-04",
+      "catId": "fino",
+      "name": "سندوتش هوت دوج",
+      "desc": "",
+      "imgKey": "fino|3",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 175
+        },
+        {
+          "label": "وسط",
+          "price": 140
+        },
+        {
+          "label": "صغير",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "fino-05",
+      "catId": "fino",
+      "name": "سندوتش كرسي",
+      "desc": "",
+      "imgKey": "fino|4",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "fino-06",
+      "catId": "fino",
+      "name": "سندوتش كريسبي فارد",
+      "desc": "",
+      "imgKey": "fino|5",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "fino-07",
+      "catId": "fino",
+      "name": "سندوتش كفتة",
+      "desc": "",
+      "imgKey": "fino|6",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 205
+        },
+        {
+          "label": "وسط",
+          "price": 155
+        },
+        {
+          "label": "صغير",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "fino-08",
+      "catId": "fino",
+      "name": "سندوتش كبدة اسكندراني",
+      "desc": "",
+      "imgKey": "fino|7",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 8
+    },
+    {
+      "id": "fino-09",
+      "catId": "fino",
+      "name": "سندوتش فارماسجق",
+      "desc": "",
+      "imgKey": "fino|8",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 145
+        },
+        {
+          "label": "صغير",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 9
+    },
+    {
+      "id": "fino-10",
+      "catId": "fino",
+      "name": "سندوتش سوسيس فارد",
+      "desc": "",
+      "imgKey": "fino|9",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 195
+        },
+        {
+          "label": "وسط",
+          "price": 155
+        },
+        {
+          "label": "صغير",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 10
+    },
+    {
+      "id": "fino-11",
+      "catId": "fino",
+      "name": "سندوتش ميكس جريل",
+      "desc": "",
+      "imgKey": "fino|10",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 160
+        },
+        {
+          "label": "صغير",
+          "price": 125
+        }
+      ],
+      "available": true,
+      "order": 11
+    },
+    {
+      "id": "fino-12",
+      "catId": "fino",
+      "name": "سندوتش شاورما فراخ",
+      "desc": "",
+      "imgKey": "fino|11",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 12
+    },
+    {
+      "id": "fino-13",
+      "catId": "fino",
+      "name": "سندوتش فاهيتا فراخ",
+      "desc": "",
+      "imgKey": "fino|12",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 13
+    },
+    {
+      "id": "fino-14",
+      "catId": "fino",
+      "name": "سندوتش سوبر كرانش",
+      "desc": "",
+      "imgKey": "fino|13",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 200
+        },
+        {
+          "label": "وسط",
+          "price": 160
+        },
+        {
+          "label": "صغير",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 14
+    },
+    {
+      "id": "fino-15",
+      "catId": "fino",
+      "name": "سندوتش شيش طاووق",
+      "desc": "",
+      "imgKey": "fino|14",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 170
+        },
+        {
+          "label": "وسط",
+          "price": 140
+        },
+        {
+          "label": "صغير",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 15
+    },
+    {
+      "id": "fino-16",
+      "catId": "fino",
+      "name": "سندوتش بانيه فريش",
+      "desc": "",
+      "imgKey": "fino|15",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 185
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 16
+    },
+    {
+      "id": "fino-17",
+      "catId": "fino",
+      "name": "سندوتش زنجر",
+      "desc": "",
+      "imgKey": "fino|16",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 185
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 17
+    },
+    {
+      "id": "fino-18",
+      "catId": "fino",
+      "name": "سندوتش زنجر جبنة",
+      "desc": "",
+      "imgKey": "fino|17",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 165
+        },
+        {
+          "label": "صغير",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 18
+    },
+    {
+      "id": "fino-19",
+      "catId": "fino",
+      "name": "سندوتش شاورما لحمة",
+      "desc": "",
+      "imgKey": "fino|18",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 165
+        },
+        {
+          "label": "صغير",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 19
+    },
+    {
+      "id": "fino-20",
+      "catId": "fino",
+      "name": "سندوتش كرسي باريس المميز",
+      "desc": "",
+      "imgKey": "fino|19",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 165
+        },
+        {
+          "label": "صغير",
+          "price": 105
+        }
+      ],
+      "available": true,
+      "order": 20
+    },
+    {
+      "id": "crepe-meat-01",
+      "catId": "crepe-meat",
+      "name": "سوسيس",
+      "desc": "",
+      "imgKey": "crepe-meat|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "crepe-meat-02",
+      "catId": "crepe-meat",
+      "name": "برجر",
+      "desc": "",
+      "imgKey": "crepe-meat|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 90
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "crepe-meat-03",
+      "catId": "crepe-meat",
+      "name": "مشروم",
+      "desc": "",
+      "imgKey": "crepe-meat|2",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "crepe-meat-04",
+      "catId": "crepe-meat",
+      "name": "سلامي",
+      "desc": "",
+      "imgKey": "crepe-meat|3",
+      "variants": [
+        {
+          "label": "",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "crepe-meat-05",
+      "catId": "crepe-meat",
+      "name": "كفتة",
+      "desc": "",
+      "imgKey": "crepe-meat|4",
+      "variants": [
+        {
+          "label": "",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "crepe-meat-06",
+      "catId": "crepe-meat",
+      "name": "سجق",
+      "desc": "",
+      "imgKey": "crepe-meat|5",
+      "variants": [
+        {
+          "label": "",
+          "price": 90
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "crepe-meat-07",
+      "catId": "crepe-meat",
+      "name": "سجق باربيكيو",
+      "desc": "",
+      "imgKey": "crepe-meat|6",
+      "variants": [
+        {
+          "label": "",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "crepe-meat-08",
+      "catId": "crepe-meat",
+      "name": "ميكس لحوم",
+      "desc": "",
+      "imgKey": "crepe-meat|7",
+      "variants": [
+        {
+          "label": "",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 8
+    },
+    {
+      "id": "crepe-meat-09",
+      "catId": "crepe-meat",
+      "name": "كبدة اسكندراني",
+      "desc": "",
+      "imgKey": "crepe-meat|8",
+      "variants": [
+        {
+          "label": "",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 9
+    },
+    {
+      "id": "crepe-meat-10",
+      "catId": "crepe-meat",
+      "name": "لحمة مفرومة",
+      "desc": "",
+      "imgKey": "crepe-meat|9",
+      "variants": [
+        {
+          "label": "",
+          "price": 100
+        }
+      ],
+      "available": true,
+      "order": 10
+    },
+    {
+      "id": "crepe-meat-11",
+      "catId": "crepe-meat",
+      "name": "شاورما لحمة",
+      "desc": "",
+      "imgKey": "crepe-meat|10",
+      "variants": [
+        {
+          "label": "",
+          "price": 140
+        }
+      ],
+      "available": true,
+      "order": 11
+    },
+    {
+      "id": "crepe-meat-12",
+      "catId": "crepe-meat",
+      "name": "بسطرمة",
+      "desc": "",
+      "imgKey": "crepe-meat|11",
+      "variants": [
+        {
+          "label": "",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 12
+    },
+    {
+      "id": "crepe-meat-13",
+      "catId": "crepe-meat",
+      "name": "بسطرمة مشروم",
+      "desc": "",
+      "imgKey": "crepe-meat|12",
+      "variants": [
+        {
+          "label": "",
+          "price": 125
+        }
+      ],
+      "available": true,
+      "order": 13
+    },
+    {
+      "id": "crepe-meat-14",
+      "catId": "crepe-meat",
+      "name": "فاهيتا لحمة",
+      "desc": "",
+      "imgKey": "crepe-meat|13",
+      "variants": [
+        {
+          "label": "",
+          "price": 145
+        }
+      ],
+      "available": true,
+      "order": 14
+    },
+    {
+      "id": "crepe-meat-15",
+      "catId": "crepe-meat",
+      "name": "كريب باريس (برجر وسجق وسلامي)",
+      "desc": "",
+      "imgKey": "crepe-meat|14",
+      "variants": [
+        {
+          "label": "",
+          "price": 130
+        }
+      ],
+      "available": true,
+      "order": 15
+    },
+    {
+      "id": "crepe-chicken-01",
+      "catId": "crepe-chicken",
+      "name": "زنجر",
+      "desc": "",
+      "imgKey": "crepe-chicken|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "crepe-chicken-02",
+      "catId": "crepe-chicken",
+      "name": "رومي مدخن",
+      "desc": "",
+      "imgKey": "crepe-chicken|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "crepe-chicken-03",
+      "catId": "crepe-chicken",
+      "name": "شاورما فراخ",
+      "desc": "",
+      "imgKey": "crepe-chicken|2",
+      "variants": [
+        {
+          "label": "",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "crepe-chicken-04",
+      "catId": "crepe-chicken",
+      "name": "سوبر كرانش",
+      "desc": "",
+      "imgKey": "crepe-chicken|3",
+      "variants": [
+        {
+          "label": "",
+          "price": 135
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "crepe-chicken-05",
+      "catId": "crepe-chicken",
+      "name": "فراخ بانيه بيتي",
+      "desc": "",
+      "imgKey": "crepe-chicken|4",
+      "variants": [
+        {
+          "label": "",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "crepe-chicken-06",
+      "catId": "crepe-chicken",
+      "name": "فراخ صوص شيدر",
+      "desc": "",
+      "imgKey": "crepe-chicken|5",
+      "variants": [
+        {
+          "label": "",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "crepe-chicken-07",
+      "catId": "crepe-chicken",
+      "name": "فراخ حريقة",
+      "desc": "",
+      "imgKey": "crepe-chicken|6",
+      "variants": [
+        {
+          "label": "",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "crepe-chicken-08",
+      "catId": "crepe-chicken",
+      "name": "زنجر سلامي",
+      "desc": "",
+      "imgKey": "crepe-chicken|7",
+      "variants": [
+        {
+          "label": "",
+          "price": 130
+        }
+      ],
+      "available": true,
+      "order": 8
+    },
+    {
+      "id": "crepe-chicken-09",
+      "catId": "crepe-chicken",
+      "name": "زنجر مشروم",
+      "desc": "",
+      "imgKey": "crepe-chicken|8",
+      "variants": [
+        {
+          "label": "",
+          "price": 130
+        }
+      ],
+      "available": true,
+      "order": 9
+    },
+    {
+      "id": "crepe-chicken-10",
+      "catId": "crepe-chicken",
+      "name": "زنجر بطاطس",
+      "desc": "",
+      "imgKey": "crepe-chicken|9",
+      "variants": [
+        {
+          "label": "",
+          "price": 130
+        }
+      ],
+      "available": true,
+      "order": 10
+    },
+    {
+      "id": "crepe-chicken-11",
+      "catId": "crepe-chicken",
+      "name": "زنجر باربيكيو",
+      "desc": "",
+      "imgKey": "crepe-chicken|10",
+      "variants": [
+        {
+          "label": "",
+          "price": 125
+        }
+      ],
+      "available": true,
+      "order": 11
+    },
+    {
+      "id": "crepe-chicken-12",
+      "catId": "crepe-chicken",
+      "name": "زنجر فراخ رانش",
+      "desc": "",
+      "imgKey": "crepe-chicken|11",
+      "variants": [
+        {
+          "label": "",
+          "price": 125
+        }
+      ],
+      "available": true,
+      "order": 12
+    },
+    {
+      "id": "crepe-chicken-13",
+      "catId": "crepe-chicken",
+      "name": "فراخ باربيكيو",
+      "desc": "",
+      "imgKey": "crepe-chicken|12",
+      "variants": [
+        {
+          "label": "",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 13
+    },
+    {
+      "id": "crepe-chicken-14",
+      "catId": "crepe-chicken",
+      "name": "شيش طاووق",
+      "desc": "",
+      "imgKey": "crepe-chicken|13",
+      "variants": [
+        {
+          "label": "",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 14
+    },
+    {
+      "id": "crepe-chicken-15",
+      "catId": "crepe-chicken",
+      "name": "فاهيتا فراخ",
+      "desc": "",
+      "imgKey": "crepe-chicken|14",
+      "variants": [
+        {
+          "label": "",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 15
+    },
+    {
+      "id": "crepe-chicken-16",
+      "catId": "crepe-chicken",
+      "name": "باريس المميز مشكل فراخ",
+      "desc": "",
+      "imgKey": "crepe-chicken|15",
+      "variants": [
+        {
+          "label": "",
+          "price": 140
+        }
+      ],
+      "available": true,
+      "order": 16
+    },
+    {
+      "id": "crepe-chicken-17",
+      "catId": "crepe-chicken",
+      "name": "فراخ ناجتس",
+      "desc": "",
+      "imgKey": "crepe-chicken|16",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 17
+    },
+    {
+      "id": "crepe-chicken-18",
+      "catId": "crepe-chicken",
+      "name": "ميكس فراخ",
+      "desc": "",
+      "imgKey": "crepe-chicken|17",
+      "variants": [
+        {
+          "label": "",
+          "price": 130
+        }
+      ],
+      "available": true,
+      "order": 18
+    },
+    {
+      "id": "crepe-cheese-01",
+      "catId": "crepe-cheese",
+      "name": "موتزاريلا",
+      "desc": "",
+      "imgKey": "crepe-cheese|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "crepe-cheese-02",
+      "catId": "crepe-cheese",
+      "name": "شيدر",
+      "desc": "",
+      "imgKey": "crepe-cheese|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "crepe-cheese-03",
+      "catId": "crepe-cheese",
+      "name": "رومي",
+      "desc": "",
+      "imgKey": "crepe-cheese|2",
+      "variants": [
+        {
+          "label": "",
+          "price": 80
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "crepe-cheese-04",
+      "catId": "crepe-cheese",
+      "name": "ميكس جبنة",
+      "desc": "",
+      "imgKey": "crepe-cheese|3",
+      "variants": [
+        {
+          "label": "",
+          "price": 90
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "crepe-cheese-05",
+      "catId": "crepe-cheese",
+      "name": "بطاطس",
+      "desc": "",
+      "imgKey": "crepe-cheese|4",
+      "variants": [
+        {
+          "label": "",
+          "price": 60
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "crepe-sweet-01",
+      "catId": "crepe-sweet",
+      "name": "شيكولاتة سادة",
+      "desc": "",
+      "imgKey": "crepe-sweet|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 60
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "crepe-sweet-02",
+      "catId": "crepe-sweet",
+      "name": "شيكولاتة موز",
+      "desc": "",
+      "imgKey": "crepe-sweet|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 70
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "crepe-sweet-03",
+      "catId": "crepe-sweet",
+      "name": "شيكولاتة اوريو",
+      "desc": "",
+      "imgKey": "crepe-sweet|2",
+      "variants": [
+        {
+          "label": "",
+          "price": 75
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "crepe-sweet-04",
+      "catId": "crepe-sweet",
+      "name": "شيكولاتة هوهوز",
+      "desc": "",
+      "imgKey": "crepe-sweet|3",
+      "variants": [
+        {
+          "label": "",
+          "price": 75
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "crepe-sweet-05",
+      "catId": "crepe-sweet",
+      "name": "شيكولاتة ميكس",
+      "desc": "",
+      "imgKey": "crepe-sweet|4",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "crepe-sweet-06",
+      "catId": "crepe-sweet",
+      "name": "شيكولاتة لوتس",
+      "desc": "",
+      "imgKey": "crepe-sweet|5",
+      "variants": [
+        {
+          "label": "",
+          "price": 90
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "souri-01",
+      "catId": "souri",
+      "name": "بطاطس",
+      "desc": "",
+      "imgKey": "souri|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 30
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "souri-02",
+      "catId": "souri",
+      "name": "بطاطس جبنة",
+      "desc": "",
+      "imgKey": "souri|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 40
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "souri-03",
+      "catId": "souri",
+      "name": "سجق",
+      "desc": "",
+      "imgKey": "souri|2",
+      "variants": [
+        {
+          "label": "",
+          "price": 50
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "souri-04",
+      "catId": "souri",
+      "name": "كريسبي",
+      "desc": "",
+      "imgKey": "souri|3",
+      "variants": [
+        {
+          "label": "",
+          "price": 50
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "souri-05",
+      "catId": "souri",
+      "name": "كريسبي جبنة",
+      "desc": "",
+      "imgKey": "souri|4",
+      "variants": [
+        {
+          "label": "",
+          "price": 55
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "souri-06",
+      "catId": "souri",
+      "name": "برجر",
+      "desc": "",
+      "imgKey": "souri|5",
+      "variants": [
+        {
+          "label": "",
+          "price": 70
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "souri-07",
+      "catId": "souri",
+      "name": "سوسيس ميكسكان",
+      "desc": "",
+      "imgKey": "souri|6",
+      "variants": [
+        {
+          "label": "",
+          "price": 65
+        }
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "souri-08",
+      "catId": "souri",
+      "name": "كبدة اسكندراني",
+      "desc": "",
+      "imgKey": "souri|7",
+      "variants": [
+        {
+          "label": "",
+          "price": 60
+        }
+      ],
+      "available": true,
+      "order": 8
+    },
+    {
+      "id": "souri-09",
+      "catId": "souri",
+      "name": "شاورما فراخ",
+      "desc": "",
+      "imgKey": "souri|8",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 9
+    },
+    {
+      "id": "souri-10",
+      "catId": "souri",
+      "name": "شيش طاووق",
+      "desc": "",
+      "imgKey": "souri|9",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 10
+    },
+    {
+      "id": "souri-11",
+      "catId": "souri",
+      "name": "فراخ زنجر",
+      "desc": "",
+      "imgKey": "souri|10",
+      "variants": [
+        {
+          "label": "",
+          "price": 90
+        }
+      ],
+      "available": true,
+      "order": 11
+    },
+    {
+      "id": "souri-12",
+      "catId": "souri",
+      "name": "كفتة",
+      "desc": "",
+      "imgKey": "souri|11",
+      "variants": [
+        {
+          "label": "",
+          "price": 65
+        }
+      ],
+      "available": true,
+      "order": 12
+    },
+    {
+      "id": "souri-13",
+      "catId": "souri",
+      "name": "شاورما لحمة",
+      "desc": "",
+      "imgKey": "souri|12",
+      "variants": [
+        {
+          "label": "",
+          "price": 110
+        }
+      ],
+      "available": true,
+      "order": 13
+    },
+    {
+      "id": "souri-14",
+      "catId": "souri",
+      "name": "زنجر جبنة",
+      "desc": "",
+      "imgKey": "souri|13",
+      "variants": [
+        {
+          "label": "",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 14
+    },
+    {
+      "id": "souri-15",
+      "catId": "souri",
+      "name": "كريسبي بطاطس",
+      "desc": "",
+      "imgKey": "souri|14",
+      "variants": [
+        {
+          "label": "",
+          "price": 60
+        }
+      ],
+      "available": true,
+      "order": 15
+    },
+    {
+      "id": "souri-16",
+      "catId": "souri",
+      "name": "فاهيتا لحمة",
+      "desc": "",
+      "imgKey": "souri|15",
+      "variants": [
+        {
+          "label": "",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 16
+    },
+    {
+      "id": "pasta-01",
+      "catId": "pasta",
+      "name": "مكرونة سجق",
+      "desc": "",
+      "imgKey": "pasta|0",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 95
+        },
+        {
+          "label": "وسط",
+          "price": 75
+        },
+        {
+          "label": "صغير",
+          "price": 50
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "pasta-02",
+      "catId": "pasta",
+      "name": "مكرونة فراخ",
+      "desc": "",
+      "imgKey": "pasta|1",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 100
+        },
+        {
+          "label": "وسط",
+          "price": 80
+        },
+        {
+          "label": "صغير",
+          "price": 55
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "pasta-03",
+      "catId": "pasta",
+      "name": "مكرونة لحمة",
+      "desc": "",
+      "imgKey": "pasta|2",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 105
+        },
+        {
+          "label": "وسط",
+          "price": 85
+        },
+        {
+          "label": "صغير",
+          "price": 60
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "pasta-04",
+      "catId": "pasta",
+      "name": "مكرونة سوسيس",
+      "desc": "",
+      "imgKey": "pasta|3",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 100
+        },
+        {
+          "label": "وسط",
+          "price": 80
+        },
+        {
+          "label": "صغير",
+          "price": 55
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "pasta-05",
+      "catId": "pasta",
+      "name": "مكرونة زنجر",
+      "desc": "",
+      "imgKey": "pasta|4",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 105
+        },
+        {
+          "label": "وسط",
+          "price": 90
+        },
+        {
+          "label": "صغير",
+          "price": 60
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "pasta-06",
+      "catId": "pasta",
+      "name": "مكرونة بانيه كريسبي",
+      "desc": "",
+      "imgKey": "pasta|5",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 95
+        },
+        {
+          "label": "وسط",
+          "price": 75
+        },
+        {
+          "label": "صغير",
+          "price": 50
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "pasta-07",
+      "catId": "pasta",
+      "name": "مكرونة مشروم",
+      "desc": "",
+      "imgKey": "pasta|6",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 95
+        },
+        {
+          "label": "وسط",
+          "price": 75
+        },
+        {
+          "label": "صغير",
+          "price": 45
+        }
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "pasta-08",
+      "catId": "pasta",
+      "name": "مكرونة فاهيتا فراخ",
+      "desc": "",
+      "imgKey": "pasta|7",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 105
+        },
+        {
+          "label": "وسط",
+          "price": 85
+        },
+        {
+          "label": "صغير",
+          "price": 60
+        }
+      ],
+      "available": true,
+      "order": 8
+    },
+    {
+      "id": "hawawshi-01",
+      "catId": "hawawshi",
+      "name": "جواوشي اسكندراني لحمة",
+      "desc": "",
+      "imgKey": "hawawshi|0",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 145
+        },
+        {
+          "label": "وسط",
+          "price": 100
+        },
+        {
+          "label": "صغير",
+          "price": 60
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "hawawshi-02",
+      "catId": "hawawshi",
+      "name": "جواوشي اسكندراني سجق",
+      "desc": "",
+      "imgKey": "hawawshi|1",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 160
+        },
+        {
+          "label": "وسط",
+          "price": 140
+        },
+        {
+          "label": "صغير",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "hawawshi-03",
+      "catId": "hawawshi",
+      "name": "جواوشي سوسيس",
+      "desc": "",
+      "imgKey": "hawawshi|2",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 160
+        },
+        {
+          "label": "وسط",
+          "price": 130
+        },
+        {
+          "label": "صغير",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "hawawshi-04",
+      "catId": "hawawshi",
+      "name": "جواوشي باريس المميز",
+      "desc": "",
+      "imgKey": "hawawshi|3",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 190
+        },
+        {
+          "label": "وسط",
+          "price": 150
+        },
+        {
+          "label": "صغير",
+          "price": 110
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "hawawshi-05",
+      "catId": "hawawshi",
+      "name": "جواوشي ميكس لحوم",
+      "desc": "",
+      "imgKey": "hawawshi|4",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 180
+        },
+        {
+          "label": "وسط",
+          "price": 140
+        },
+        {
+          "label": "صغير",
+          "price": 105
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "burger-01",
+      "catId": "burger",
+      "name": "برجر سادة",
+      "desc": "",
+      "imgKey": "burger|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 85
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "burger-02",
+      "catId": "burger",
+      "name": "برجر جبنة",
+      "desc": "",
+      "imgKey": "burger|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "burger-03",
+      "catId": "burger",
+      "name": "برجر بيف",
+      "desc": "",
+      "imgKey": "burger|2",
+      "variants": [
+        {
+          "label": "",
+          "price": 95
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "burger-04",
+      "catId": "burger",
+      "name": "برجر ميكس",
+      "desc": "",
+      "imgKey": "burger|3",
+      "variants": [
+        {
+          "label": "",
+          "price": 115
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "burger-05",
+      "catId": "burger",
+      "name": "برجر دبلكس سادة",
+      "desc": "",
+      "imgKey": "burger|4",
+      "variants": [
+        {
+          "label": "",
+          "price": 130
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "burger-06",
+      "catId": "burger",
+      "name": "برجر دبلكس ميكس",
+      "desc": "",
+      "imgKey": "burger|5",
+      "variants": [
+        {
+          "label": "",
+          "price": 140
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "burger-07",
+      "catId": "burger",
+      "name": "برجر دبلكس جبنة",
+      "desc": "",
+      "imgKey": "burger|6",
+      "variants": [
+        {
+          "label": "",
+          "price": 145
+        }
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "burger-08",
+      "catId": "burger",
+      "name": "برجر بسطرمة",
+      "desc": "",
+      "imgKey": "burger|7",
+      "variants": [
+        {
+          "label": "",
+          "price": 120
+        }
+      ],
+      "available": true,
+      "order": 8
+    },
+    {
+      "id": "burger-09",
+      "catId": "burger",
+      "name": "برجر مشروم على بسطرمة",
+      "desc": "",
+      "imgKey": "burger|8",
+      "variants": [
+        {
+          "label": "",
+          "price": 130
+        }
+      ],
+      "available": true,
+      "order": 9
+    },
+    {
+      "id": "fries-01",
+      "catId": "fries",
+      "name": "باكت بطاطس كبير",
+      "desc": "",
+      "imgKey": "fries|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 50
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "fries-02",
+      "catId": "fries",
+      "name": "بطاطس صوص شيدر",
+      "desc": "",
+      "imgKey": "fries|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 70
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "fries-03",
+      "catId": "fries",
+      "name": "بطاطس زنجر وشيدر",
+      "desc": "",
+      "imgKey": "fries|2",
+      "variants": [
+        {
+          "label": "",
+          "price": 90
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "dips-01",
+      "catId": "dips",
+      "name": "علبة كلو سادة",
+      "desc": "",
+      "imgKey": "dips|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 15
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "dips-02",
+      "catId": "dips",
+      "name": "علبة تومية",
+      "desc": "",
+      "imgKey": "dips|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 15
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "dips-03",
+      "catId": "dips",
+      "name": "علبة باربيكيو",
+      "desc": "",
+      "imgKey": "dips|2",
+      "variants": [
+        {
+          "label": "",
+          "price": 15
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "dips-04",
+      "catId": "dips",
+      "name": "علبة صوص رانش",
+      "desc": "",
+      "imgKey": "dips|3",
+      "variants": [
+        {
+          "label": "",
+          "price": 25
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "dips-05",
+      "catId": "dips",
+      "name": "باكيت بطاطس فرنش فرايز",
+      "desc": "",
+      "imgKey": "dips|4",
+      "variants": [
+        {
+          "label": "",
+          "price": 25
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "extras-01",
+      "catId": "extras",
+      "name": "جبنة موتزاريلا",
+      "desc": "",
+      "imgKey": "extras|0",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 50
+        },
+        {
+          "label": "وسط",
+          "price": 40
+        },
+        {
+          "label": "صغير",
+          "price": 30
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "extras-02",
+      "catId": "extras",
+      "name": "لحمة",
+      "desc": "",
+      "imgKey": "extras|1",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 50
+        },
+        {
+          "label": "وسط",
+          "price": 45
+        },
+        {
+          "label": "صغير",
+          "price": 30
+        }
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "extras-03",
+      "catId": "extras",
+      "name": "فراخ",
+      "desc": "",
+      "imgKey": "extras|2",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 50
+        },
+        {
+          "label": "وسط",
+          "price": 45
+        },
+        {
+          "label": "صغير",
+          "price": 30
+        }
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "extras-04",
+      "catId": "extras",
+      "name": "مشروم",
+      "desc": "",
+      "imgKey": "extras|3",
+      "variants": [
+        {
+          "label": "كبير",
+          "price": 50
+        },
+        {
+          "label": "وسط",
+          "price": 40
+        },
+        {
+          "label": "صغير",
+          "price": 30
+        }
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "extras-05",
+      "catId": "extras",
+      "name": "جبنة شيدر",
+      "desc": "",
+      "imgKey": "extras|4",
+      "variants": [
+        {
+          "label": "",
+          "price": 30
+        }
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "extras-06",
+      "catId": "extras",
+      "name": "إضافة رانش",
+      "desc": "",
+      "imgKey": "extras|5",
+      "variants": [
+        {
+          "label": "",
+          "price": 25
+        }
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "extras-07",
+      "catId": "extras",
+      "name": "إضافة باربيكيو",
+      "desc": "",
+      "imgKey": "extras|6",
+      "variants": [
+        {
+          "label": "",
+          "price": 25
+        }
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "drinks-01",
+      "catId": "drinks",
+      "name": "كانز",
+      "desc": "",
+      "imgKey": "drinks|0",
+      "variants": [
+        {
+          "label": "",
+          "price": 20
+        }
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "drinks-02",
+      "catId": "drinks",
+      "name": "بوتل",
+      "desc": "",
+      "imgKey": "drinks|1",
+      "variants": [
+        {
+          "label": "",
+          "price": 40
+        }
+      ],
+      "available": true,
+      "order": 2
+    }
+  ],
+  "offers": []
+}
