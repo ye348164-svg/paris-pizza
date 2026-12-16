@@ -1,0 +1,4181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>بيتزا باريس | منيو وطلبات المطعم</title>
+  <meta name="description" content="منيو وطلبات بيتزا باريس في حدائق حلوان - بيتزا، كريب، ساندوتش، مكرونة، حواوشي، سوري">
+  <meta name="theme-color" content="#1a0607">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="بيتزا باريس">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #171717;
+      --surface-2: #222222;
+      --surface-3: #141414;
+      --accent: #ffd400;
+      --accent-hover: #ffe14d;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+      --muted-2: #d4d4d4;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-accent: rgba(255, 212, 0, 0.4);
+      --green: #6ee7b7;
+      --green-bg: rgba(6, 78, 59, 0.55);
+      --green-border: rgba(16, 185, 129, 0.4);
+      --red: #fca5a5;
+      --red-bg: rgba(127, 29, 29, 0.55);
+      --red-border: rgba(239, 68, 68, 0.4);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font-ar: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-en: 'Arial Narrow', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-ar);
+      background-color: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    button, input, textarea, a {
+      font-family: inherit;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding-inline: 16px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(15, 15, 15, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-en);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .brand-tagline {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-badge.is-open {
+      background-color: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .status-badge.is-closed {
+      background-color: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .header-download-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-accent);
+      background-color: rgba(255, 212, 0, 0.1);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .header-download-btn:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .header-download-label {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .header-download-label {
+        display: inline;
+      }
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+    }
+
+    /* First-open Hint Banner */
+    .hint-wrap {
+      padding-top: 12px;
+    }
+
+    .hint-box {
+      border-radius: var(--radius-md);
+      background-color: #181818;
+      border: 1px solid var(--border-accent);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hint-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .hint-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: rgba(255, 212, 0, 0.14);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hint-text {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    .hint-text strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    /* Hero / Top Section */
+    .top-section {
+      padding-top: 18px;
+      padding-bottom: 24px;
+    }
+
+    .hero-card {
+      border-radius: 20px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-card {
+        padding: 28px;
+        grid-template-columns: 1.9fr 1fr;
+        gap: 28px;
+      }
+      .hero-art-col {
+        order: 2;
+      }
+      .hero-info-col {
+        order: 1;
+      }
+    }
+
+    .hero-art-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-art-box {
+      position: relative;
+      width: 158px;
+      max-width: 260px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-art-box {
+        width: 210px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero-art-box {
+        width: 100%;
+      }
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 16px;
+      border-radius: 999px;
+      background: rgba(255, 212, 0, 0.12);
+      filter: blur(26px);
+      pointer-events: none;
+    }
+
+    .hero-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .meta-row {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--muted-2);
+    }
+
+    @media (min-width: 640px) {
+      .meta-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+      }
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-rating {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .meta-dot {
+      display: none;
+      color: #525252;
+    }
+
+    @media (min-width: 640px) {
+      .meta-dot {
+        display: inline;
+      }
+    }
+
+    .divider-block {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .address-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .address-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .address-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f5f5f5;
+    }
+
+    .map-btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background-color: #242424;
+      border: 1px solid rgba(255, 212, 0, 0.5);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .map-btn:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .phones-label {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .phones-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .phones-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .phone-link {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background-color: #202020;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+
+    .phone-link:hover {
+      border-color: rgba(255, 212, 0, 0.6);
+    }
+
+    .primary-cta {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 28px;
+      border: 0;
+      border-radius: var(--radius-md);
+      background-color: var(--accent);
+      color: var(--bg);
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 212, 0, 0.12);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 640px) {
+      .primary-cta {
+        width: auto;
+      }
+    }
+
+    .primary-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .primary-cta:active {
+      transform: scale(0.99);
+    }
+
+    /* Menu Section */
+    .menu-section {
+      padding-bottom: 32px;
+      scroll-margin-top: 80px;
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      scroll-margin-top: 80px;
+    }
+
+    .menu-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .menu-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tablist {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #333 transparent;
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: #e5e5e5;
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(255, 212, 0, 0.5);
+      color: var(--text);
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(255, 212, 0, 0.15);
+    }
+
+    .category-banner {
+      margin-top: 14px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-3);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .category-banner h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .category-banner p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .menu-card-media {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #f8f3e7;
+      position: relative;
+    }
+
+    .menu-card-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-card-media .media-ph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #fff6d8, #ffe98a);
+    }
+
+    .menu-card-media .media-ph svg {
+      width: 46px;
+      height: 46px;
+      opacity: 0.85;
+    }
+
+    .menu-card {
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .menu-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-item-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .item-status {
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .item-status.is-available { color: #34d399; }
+    .item-status.is-unavailable { color: #f87171; }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .price-btn {
+      flex: 1 1 82px;
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .price-btn:hover {
+      border-color: rgba(255, 212, 0, 0.6);
+    }
+
+    .price-btn.is-highlighted {
+      background-color: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+    }
+
+    .price-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted-2);
+      line-height: 1.1;
+    }
+
+    .price-btn.is-highlighted .price-label {
+      color: rgba(15, 15, 15, 0.8);
+    }
+
+    .price-val {
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    /* Bottom Callout & Download Section */
+    .callout-section {
+      padding-bottom: 24px;
+    }
+
+    .callout-card {
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--border-accent);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .callout-card {
+        padding: 24px 28px;
+        flex-direction: row;
+        text-align: right;
+      }
+    }
+
+    .callout-card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .callout-card p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted-2);
+    }
+
+    .download-card {
+      border-radius: var(--radius-lg);
+      background-color: var(--surface-3);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .download-card {
+        flex-direction: row;
+        text-align: right;
+      }
+    }
+
+    .download-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .download-card p {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .secondary-btn {
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent);
+      background-color: #202020;
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer .footer-brand {
+      font-weight: 800;
+      color: #e5e5e5;
+      margin-bottom: 4px;
+    }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      background-color: #161616;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 20px;
+        padding: 24px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .order-form {
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fieldset-clean {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #e5e5e5;
+      margin-bottom: 6px;
+    }
+
+    .field-note {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .type-btn {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: var(--surface-2);
+      color: #e5e5e5;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .type-btn.is-active {
+      background-color: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .text-input {
+      min-height: 48px;
+    }
+
+    .text-area {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .text-input::placeholder, .text-area::placeholder {
+      color: #737373;
+    }
+
+    .text-input:focus, .text-area:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field-error {
+      margin: 6px 0 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #f87171;
+    }
+
+    /* Confirmation View */
+    .confirm-box {
+      padding-top: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .confirm-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto;
+      border-radius: 16px;
+      background-color: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-box h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .confirm-box p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: var(--muted-2);
+      line-height: 1.65;
+    }
+
+    .msg-preview {
+      border-radius: var(--radius-md);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      text-align: right;
+    }
+
+    .msg-preview-title {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .msg-preview pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: #f5f5f5;
+      line-height: 1.65;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .confirm-actions {
+        flex-direction: row;
+      }
+    }
+
+    .confirm-actions > * {
+      flex: 1;
+      text-decoration: none;
+    }
+
+    /* Offline Notice */
+    .offline-toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      z-index: 45;
+      border-radius: var(--radius-md);
+      background-color: #1c1c1c;
+      border: 1px solid rgba(255, 212, 0, 0.5);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (min-width: 640px) {
+      .offline-toast {
+        right: auto;
+        max-width: 380px;
+      }
+    }
+
+    .offline-toast[hidden] {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+  <style>
+    [hidden] { display: none !important; }
+
+    /* ---- Cart + menu additions (self-contained) ---- */
+    body.has-cart { padding-bottom: 92px; }
+
+    .tablist {
+      position: sticky;
+      top: 64px;
+      z-index: 30;
+      background-color: rgba(15, 15, 15, 0.97);
+      backdrop-filter: blur(8px);
+      padding-top: 6px;
+    }
+
+    .cat-text { flex: 1; min-width: 0; }
+
+    .cat-emoji {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: #202020;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .price-btn { cursor: pointer; }
+
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(15, 15, 15, 0.99), rgba(15, 15, 15, 0.9));
+      border-top: 1px solid rgba(255, 212, 0, 0.35);
+    }
+
+    .cart-bar[hidden] { display: none !important; }
+
+    .cart-bar-btn {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 54px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 14px;
+      background-color: var(--accent);
+      color: var(--bg);
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 212, 0, 0.18);
+    }
+
+    .cart-bar-btn:hover { background-color: var(--accent-hover); }
+    .cart-bar-left { font-variant-numeric: tabular-nums; }
+
+    .cart-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .cart-row {
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-row-name { font-size: 0.95rem; font-weight: 800; line-height: 1.4; }
+    .cart-row-sub { margin-top: 2px; font-size: 0.78rem; color: var(--muted); }
+
+    .cart-row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-row-total { font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .qty { display: inline-flex; align-items: center; gap: 6px; direction: ltr; }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 212, 0, 0.5);
+      background-color: #1c1c1c;
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover { background-color: var(--accent); color: var(--bg); }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-remove {
+      border: 0;
+      background: transparent;
+      color: #8a8a8a;
+      font-size: 1rem;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cart-remove:hover { color: #f87171; }
+
+    .cart-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--surface-2);
+      border: 1px solid rgba(255, 212, 0, 0.3);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .cart-summary strong {
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-empty {
+      margin: 0;
+      padding: 16px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .cart-note { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+    .cart-note[hidden] { display: none !important; }
+
+    /* Item detail sheet */
+    .menu-card { cursor: pointer; }
+    .menu-card:active { border-color: rgba(255, 212, 0, 0.45); }
+    .menu-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .card-open-hint {
+      margin: 0;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      opacity: 0.9;
+      text-align: right;
+    }
+
+    .card-open-hint .chev {
+      display: inline-block;
+      margin-inline-start: 4px;
+      font-size: 1rem;
+      line-height: 1;
+      vertical-align: -1px;
+    }
+
+    .sheet-backdrop { z-index: 55; }
+
+    .sheet-panel {
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .sheet-grabber {
+      width: 44px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.25);
+      margin: -6px auto 14px;
+    }
+
+    @media (min-width: 640px) {
+      .sheet-grabber { display: none; }
+    }
+
+    .sheet-desc {
+      margin: 14px 0 0;
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--muted-2);
+    }
+
+    .sheet-desc[hidden] { display: none !important; }
+
+    .sheet-variants { margin-top: 16px; }
+    .sheet-variants[hidden] { display: none !important; }
+
+    .sheet-add {
+      margin-top: 18px;
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: var(--radius-md);
+      background-color: var(--accent);
+      color: var(--bg);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .sheet-add:active { background-color: var(--accent-hover); }
+
+    .sheet-add-price { font-variant-numeric: tabular-nums; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 96px;
+      transform: translateX(-50%);
+      z-index: 60;
+      max-width: calc(100% - 32px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: #1f1f1f;
+      border: 1px solid rgba(255, 212, 0, 0.5);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast[hidden] { display: none !important; }
+  </style>
+  <style id="paris-theme">
+    :root {
+      --bg: #140506;
+      --surface: #1f0809;
+      --surface-2: #2c0d0e;
+      --surface-3: #180607;
+      --accent: #ffc531;
+      --accent-hover: #ffd76e;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-accent: rgba(255, 197, 49, 0.35);
+    }
+    body { background-color: #140506; }
+    .site-header { background-color: rgba(20, 5, 6, 0.94); border-bottom: 1px solid rgba(220, 0, 0, 0.35); }
+    .hero-card { background: linear-gradient(160deg, #26090b 0%, #180607 60%, #140506 100%); border-color: rgba(220, 0, 0, 0.35); }
+    .hero-art-box { background: radial-gradient(circle at 50% 42%, rgba(220, 0, 0, 0.42), rgba(20, 5, 6, 0) 68%); }
+    .hero-art-box { display: flex; align-items: center; justify-content: center; overflow: visible; }
+    .hero-art-box svg { max-height: 210px; width: auto; max-width: 100%; }
+    .hero-glow { background: radial-gradient(circle, rgba(255, 197, 49, 0.35), rgba(255, 197, 49, 0) 70%); }
+    .category-banner { background: linear-gradient(135deg, #dc0000, #8f0000); border: 1px solid rgba(255, 197, 49, 0.35); }
+    .cat-text h3, .cat-text p { color: #fff8e7; }
+    .menu-card-media { display: none; }
+    .menu-card { padding: 18px; gap: 12px; background-color: #1f0809; border-color: rgba(255, 255, 255, 0.1); }
+    .tab-btn.is-active { background-color: #dc0000; border-color: #ffc531; color: #fff8e7; }
+    .primary-cta { background-color: #dc0000; color: #fff8e7; box-shadow: 0 10px 26px rgba(220, 0, 0, 0.35); }
+    .primary-cta:hover { background-color: #f50714; }
+    .price-btn { border-color: rgba(255, 197, 49, 0.45); }
+    .price-val { color: #ffc531; }
+    .footer-brand { color: #ffc531; }
+    .cart-bar-btn { background-color: #dc0000; color: #fff8e7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-name">بيتزا باريس</span>
+        <span class="brand-tagline">حدائق حلوان · بيتزا · كريب · ساندوتش</span>
+      </div>
+      <div class="header-actions">
+        <div id="open-status-badge" class="status-badge is-open" aria-live="polite">مفتوح دلوقتي</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container top-section">
+      <div class="hero-card">
+        <div class="hero-art-col">
+          <div class="hero-art-box" aria-hidden="true">
+            <div class="hero-glow"></div>
+            <svg viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;position:relative;filter:drop-shadow(0 14px 24px rgba(0,0,0,0.65))">
+              <ellipse cx="140" cy="214" rx="102" ry="13" fill="#000000" fill-opacity="0.55"></ellipse>
+              <circle cx="140" cy="118" r="92" fill="#e0a04a"></circle>
+              <circle cx="140" cy="118" r="84" fill="#c98b39"></circle>
+              <circle cx="140" cy="118" r="78" fill="#dc0000"></circle>
+              <circle cx="140" cy="118" r="74" fill="#ffd97a"></circle>
+              <circle cx="112" cy="96" r="15" fill="#b31217"></circle>
+              <circle cx="168" cy="104" r="15" fill="#b31217"></circle>
+              <circle cx="132" cy="148" r="15" fill="#b31217"></circle>
+              <circle cx="176" cy="150" r="12" fill="#b31217"></circle>
+              <circle cx="96" cy="136" r="12" fill="#b31217"></circle>
+              <path d="M108 74 q16 10 6 26" stroke="#4a8f3c" stroke-width="8" stroke-linecap="round"></path>
+              <path d="M186 96 q-14 12 -4 26" stroke="#4a8f3c" stroke-width="8" stroke-linecap="round"></path>
+              <path d="M140 40 v156 M62 118 h156 M85 63 l110 110 M195 63 L85 173" stroke="#c98b39" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-info-col">
+          <div>
+            <h1 class="hero-title">بيتزا وكريب على أصوله في <span>حدائق حلوان</span></h1>
+            <div class="meta-row">
+              <span class="meta-item meta-rating">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffc531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 16 14"></polyline>
+                </svg>
+                <span>توصيل ٢٤ ساعة</span>
+              </span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffc531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>خدمة توصيل، كل يوم</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="divider-block address-row">
+            <div class="address-text">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>٦ شارع جمال عبدالناصر، حدائق حلوان</span>
+            </div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%D9%A6%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%AC%D9%85%D8%A7%D9%84%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%86%D8%A7%D8%B5%D8%B1%D8%8C%20%D8%AD%D8%AF%D8%A7%D8%A6%D9%82%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>افتح الموقع على الخريطة</span>
+            </a>
+          </div>
+
+          <div class="divider-block">
+            <p class="phones-label">أرقام الطلب والتواصل:</p>
+            <div class="phones-grid">
+              <a class="phone-link" href="tel:01150885717" dir="ltr">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffc531" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>01150885717</span>
+              </a>
+              <a class="phone-link" href="tel:01150884656" dir="ltr">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffc531" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>01150884656</span>
+              </a>
+              <a class="phone-link" href="tel:01276897876" dir="ltr">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffc531" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>01276897876</span>
+              </a>
+              <a class="phone-link" href="tel:01276897910" dir="ltr">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffc531" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>01276897910</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="primary-cta" data-open-order="">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>اطلب على واتساب</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container menu-section" aria-labelledby="menu-heading">
+      <div class="menu-head">
+        <h2 id="menu-heading" class="menu-title">المنيو</h2>
+        <span class="menu-subtitle">اضغط على السعر عشان تضيفه للسلة</span>
+      </div>
+
+      <div id="category-tablist" class="tablist" role="tablist" aria-label="أقسام المنيو"></div>
+
+      <div id="menu-panel" role="tabpanel" aria-label="أصناف المنيو"></div>
+    </section>
+
+    <section class="container callout-section">
+      <div class="callout-card">
+        <div>
+          <h2>جاهز تطلب من بيتزا باريس؟</h2>
+          <p>اختار من المنيو وابعت طلبك في ثواني على واتساب المطعم.</p>
+        </div>
+        <button type="button" class="primary-cta" data-open-order="">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>اطلب على واتساب</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">بيتزا باريس · حدائق حلوان</p>
+    <p>٦ شارع جمال عبدالناصر، حدائق حلوان · خدمة توصيل · 01150885717</p>
+  </footer>
+
+  <div id="cart-bar" class="cart-bar" hidden="">
+    <button type="button" id="cart-bar-btn" class="cart-bar-btn">
+      <span class="cart-bar-right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-left:6px"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h2.2l2.4 11.2a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 2-1.6L21 7H5.4"></path></svg>عرض السلة</span>
+      <span class="cart-bar-left"><span id="cart-count">0</span> أصناف · <span id="cart-total">0</span> ج.م</span>
+    </button>
+  </div>
+
+  <div id="order-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden="">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="order-modal-title" class="modal-title">سلة الطلب</h2>
+        <button id="close-modal-btn" type="button" class="icon-btn" aria-label="إغلاق نافذة الطلب">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="order-form" class="order-form" novalidate="">
+        <div id="cart-list" class="cart-list"></div>
+        <p id="cart-empty" class="cart-empty" hidden="">السلة فاضية. اختار أصناف من المنيو الأول.</p>
+
+        <div class="cart-summary">
+          <span>الإجمالي</span>
+          <strong><span id="modal-total">0</span> ج.م</strong>
+        </div>
+        <p id="delivery-note" class="cart-note">رسوم التوصيل بتتحدد مع المطعم على واتساب.</p>
+
+        <fieldset class="fieldset-clean">
+          <legend class="field-label">نوع الطلب</legend>
+          <div class="type-grid">
+            <button id="type-delivery-btn" type="button" class="type-btn is-active" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+              <span>توصيل</span>
+            </button>
+            <button id="type-pickup-btn" type="button" class="type-btn" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>استلام من الفرع</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <div>
+          <label class="field-label" for="order-name">الاسم</label>
+          <input id="order-name" name="name" type="text" autocomplete="name" class="text-input" placeholder="مثال: أحمد محمد">
+          <p id="err-name" class="field-error" role="alert" hidden=""></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="order-phone">رقم الموبايل</label>
+          <input id="order-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" class="text-input" style="text-align:right" placeholder="01XXXXXXXXX">
+          <p id="err-phone" class="field-error" role="alert" hidden=""></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="order-address">
+            العنوان<span id="address-optional-note" class="field-note" hidden="">(مش مطلوب لو هتستلم من الفرع)</span>
+          </label>
+          <input id="order-address" name="address" type="text" autocomplete="street-address" class="text-input" placeholder="الشارع، رقم العمارة، الدور، الشقة">
+          <p id="err-address" class="field-error" role="alert" hidden=""></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="order-notes">ملاحظات (اختياري)</label>
+          <textarea id="order-notes" name="notes" rows="2" class="text-area" placeholder="مثال: بدون مخلل، صوص زيادة..."></textarea>
+        </div>
+
+        <button type="submit" class="primary-cta" style="width:100%">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>إرسال الطلب على واتساب</span>
+        </button>
+        <p class="cart-note">لو واتساب مفتحش معاك، كلمنا على <a href="tel:01150885717" dir="ltr" style="color:var(--accent);font-weight:800">01150885717</a>.</p>
+      </form>
+
+      <div id="order-confirmation" class="confirm-box" hidden="">
+        <div class="confirm-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h3>طلبك جاهز على واتساب</h3>
+          <p>فتحنا واتساب برسالة الطلب جاهزة. دوس «إرسال» جوه واتساب عشان الطلب يوصل للمطعم.</p>
+        </div>
+        <div class="msg-preview">
+          <p class="msg-preview-title">ملخص رسالة الواتساب:</p>
+          <pre id="confirmed-msg-preview"></pre>
+        </div>
+        <div class="confirm-actions">
+          <a id="confirmed-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="primary-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>فتح واتساب</span>
+          </a>
+          <button id="new-order-btn" type="button" class="secondary-btn">طلب جديد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="item-sheet" class="modal-backdrop sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden="">
+    <div class="modal-panel sheet-panel">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="sheet-title" class="modal-title">تفاصيل الصنف</h2>
+        <button id="close-sheet-btn" type="button" class="icon-btn" aria-label="إغلاق تفاصيل الصنف">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p id="sheet-desc" class="sheet-desc" hidden=""></p>
+      <div id="sheet-variants" class="price-row sheet-variants"></div>
+      <button id="sheet-add-btn" type="button" class="sheet-add">
+        <span>أضف للسلة</span>
+        <span class="sheet-add-price">· <span id="sheet-add-price">0</span> ج.م</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden=""></div>
+
+  <div id="offline-toast" class="offline-toast" role="status" aria-live="polite" hidden="">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+      <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+      <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+      <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+      <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+      <line x1="12" y1="20" x2="12.01" y2="20"></line>
+    </svg>
+    <span>أنت الآن بدون إنترنت. المنيو شغال عادي، بس واتساب محتاج نت.</span>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var RESTAURANT = {
+      name: "بيتزا باريس",
+      whatsapp: "201150885717",
+      openHour: 0,
+      closeHour: 24
+    };
+
+    var ICONS = {
+      burger: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M4 9c0-3 3.6-5 8-5s8 2 8 5z" fill="#ffc531"></path><path d="M3.5 10.4h17c.3 0 .5.2.4.5-.3 1-1.2 1.6-2.4 1.6H5.5c-1.2 0-2.1-.6-2.4-1.6-.1-.3.1-.5.4-.5z" fill="#7dd35b"></path><rect x="3.5" y="13" width="17" height="3.2" rx="1.6" fill="#5a2d15"></rect><path d="M4 17h16c0 1.9-2 3-8 3s-8-1.1-8-3z" fill="#ffc531"></path></svg>',
+      chicken: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M14.5 3.5c3.6 0 6 2.6 6 6 0 4.6-4 8.5-8.5 8.5-1 0-1.9-.2-2.7-.6L6 20.6a1.7 1.7 0 0 1-2.4-2.4l3.2-3.3c-.4-.8-.6-1.7-.6-2.7 0-4.6 3.9-8.7 8.3-8.7z" fill="#f0a13b"></path><circle cx="15.4" cy="8.6" r="1.3" fill="#fff2d6"></circle><path d="M5.2 19.2l1.4 1.4" stroke="#fff2d6" stroke-width="1.4" stroke-linecap="round"></path></svg>',
+      hawawshi: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0z" fill="#e8b26a"></path><path d="M3.4 17h17.2" stroke="#b07a34" stroke-width="1.8" stroke-linecap="round"></path><circle cx="9" cy="13" r="1" fill="#8a5a20"></circle><circle cx="13" cy="12" r="1" fill="#8a5a20"></circle><circle cx="16.5" cy="14" r="1" fill="#8a5a20"></circle></svg>',
+      sauce: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M6 10.5h12l-1.3 8a2 2 0 0 1-2 1.7H9.3a2 2 0 0 1-2-1.7z" fill="#d4d4d4"></path><path d="M6.4 10.5h11.2c.5 0 .9-.4.8-.9C17.9 7 15.3 5.3 12 5.3S6.1 7 5.6 9.6c-.1.5.3.9.8.9z" fill="#ffc531"></path></svg>',
+      fries: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M7 4.6l1.5 7.6M10 3.9v8.3M13.6 3.9v8.3M17 4.6l-1.5 7.6" stroke="#ffc531" stroke-width="2.2" stroke-linecap="round"></path><path d="M5.4 11.2h13.2l-1.4 8a1.6 1.6 0 0 1-1.6 1.4H8.4a1.6 1.6 0 0 1-1.6-1.4z" fill="#e11d48"></path></svg>'
+    };
+
+
+    ICONS.pizza = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e0a04a"></circle><circle cx="12" cy="12" r="8.4" fill="#dc0000"></circle><circle cx="12" cy="12" r="7.2" fill="#ffd97a"></circle><circle cx="9" cy="9.4" r="1.7" fill="#b31217"></circle><circle cx="15" cy="10.4" r="1.7" fill="#b31217"></circle><circle cx="11" cy="15.4" r="1.7" fill="#b31217"></circle><path d="M12 4.8v14.4M4.8 12h14.4" stroke="#e0a04a" stroke-width="0.9" stroke-opacity="0.5"></path></svg>';
+    ICONS.crepe = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M4 19 20 5 21 9 7 21z" fill="#e8b26a"></path><path d="M6 17 17 8" stroke="#c98b39" stroke-width="1.6" stroke-linecap="round"></path><circle cx="13" cy="13" r="1.2" fill="#b31217"></circle><circle cx="10" cy="16" r="1.2" fill="#b31217"></circle></svg>';
+    ICONS.sandwich = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M3 15h18l-2 5H5z" fill="#e8b26a"></path><path d="M4 13h16l-1.5 2H5.5z" fill="#7dd35b"></path><path d="M3 9h18v3H3z" fill="#f0a13b"></path><path d="M4 5h16c1 0 1.5 1 1 2H3c-.5-1 0-2 1-2z" fill="#ffd97a"></path></svg>';
+    ICONS.pasta = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M4 12h16c0 5-3.6 8-8 8s-8-3-8-8z" fill="#d4d4d4"></path><path d="M6 12c0-3 2.7-4.5 6-4.5S18 9 18 12" stroke="#ffc531" stroke-width="3" stroke-linecap="round"></path><circle cx="10" cy="9.5" r="1.3" fill="#b31217"></circle><circle cx="14" cy="8.6" r="1.3" fill="#b31217"></circle></svg>';
+    ICONS.drink = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="3" fill="#dc0000"></rect><rect x="7" y="8" width="10" height="4" fill="#ffc531"></rect><rect x="10.5" y="1" width="3" height="3" rx="1" fill="#d4d4d4"></rect></svg>';
+    var ITEM_IMG = {}; // لا توجد صور أصناف — الكروت بتستخدم أيقونات
+    var MENU = [
+  {
+    "id": "pizza",
+    "name": "بيتزا",
+    "emoji": "pizza",
+    "items": [
+      {
+        "name": "بيتزا مارجريتا",
+        "variants": [
+          [
+            "كبير",
+            150
+          ],
+          [
+            "وسط",
+            115
+          ],
+          [
+            "صغير",
+            80
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا جبنة",
+        "variants": [
+          [
+            "كبير",
+            150
+          ],
+          [
+            "وسط",
+            115
+          ],
+          [
+            "صغير",
+            80
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا خضروات",
+        "variants": [
+          [
+            "كبير",
+            155
+          ],
+          [
+            "وسط",
+            125
+          ],
+          [
+            "صغير",
+            80
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا ميكس جبن",
+        "variants": [
+          [
+            "كبير",
+            175
+          ],
+          [
+            "وسط",
+            140
+          ],
+          [
+            "صغير",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا فلاح فرش",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا فلاح بانيه",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا فلاح زنجر",
+        "variants": [
+          [
+            "كبير",
+            205
+          ],
+          [
+            "وسط",
+            155
+          ],
+          [
+            "صغير",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا شاورما فلاح",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا رومي مدخن",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            145
+          ],
+          [
+            "صغير",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا فلاح باربيكيو",
+        "variants": [
+          [
+            "كبير",
+            195
+          ],
+          [
+            "وسط",
+            155
+          ],
+          [
+            "صغير",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا سوبر كرانش",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            160
+          ],
+          [
+            "صغير",
+            125
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا فاهيتا فلاح",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا شيش طاووق",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا فراخ صوص رانش",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            160
+          ],
+          [
+            "صغير",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا مشروم",
+        "variants": [
+          [
+            "كبير",
+            170
+          ],
+          [
+            "وسط",
+            140
+          ],
+          [
+            "صغير",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا سوسيس",
+        "variants": [
+          [
+            "كبير",
+            185
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا سجق",
+        "variants": [
+          [
+            "كبير",
+            185
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا لحمة مفرومة",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            165
+          ],
+          [
+            "صغير",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا ميكس لحوم",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            165
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا برجر باريس",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            165
+          ],
+          [
+            "صغير",
+            110
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا سلامي",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            165
+          ],
+          [
+            "صغير",
+            105
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا شاورما لحمة",
+        "variants": [
+          [
+            "كبير",
+            220
+          ],
+          [
+            "وسط",
+            180
+          ],
+          [
+            "صغير",
+            125
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا بسطرمة",
+        "variants": [
+          [
+            "كبير",
+            205
+          ],
+          [
+            "وسط",
+            175
+          ],
+          [
+            "صغير",
+            110
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا فاهيتا لحمة",
+        "variants": [
+          [
+            "كبير",
+            230
+          ],
+          [
+            "وسط",
+            185
+          ],
+          [
+            "صغير",
+            125
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا هوت دوج مشروم",
+        "variants": [
+          [
+            "كبير",
+            195
+          ],
+          [
+            "وسط",
+            165
+          ],
+          [
+            "صغير",
+            110
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا باريس شاورما وشيش وزنجر",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            175
+          ],
+          [
+            "صغير",
+            125
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا تونة",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            175
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا سوبر سوبريم",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            175
+          ],
+          [
+            "صغير",
+            110
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا نص ونص",
+        "variants": [
+          [
+            "كبير",
+            210
+          ],
+          [
+            "وسط",
+            175
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "بيتزا ميكس مدخن",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            175
+          ],
+          [
+            "صغير",
+            110
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fino",
+    "name": "سندوتشات فينو",
+    "emoji": "sandwich",
+    "items": [
+      {
+        "name": "سندوتش فارد",
+        "variants": [
+          [
+            "كبير",
+            150
+          ],
+          [
+            "وسط",
+            115
+          ],
+          [
+            "صغير",
+            80
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش سجق",
+        "variants": [
+          [
+            "كبير",
+            150
+          ],
+          [
+            "وسط",
+            115
+          ],
+          [
+            "صغير",
+            80
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش سوسيس ميكسكان",
+        "variants": [
+          [
+            "كبير",
+            155
+          ],
+          [
+            "وسط",
+            125
+          ],
+          [
+            "صغير",
+            80
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش هوت دوج",
+        "variants": [
+          [
+            "كبير",
+            175
+          ],
+          [
+            "وسط",
+            140
+          ],
+          [
+            "صغير",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش كرسي",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش كريسبي فارد",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش كفتة",
+        "variants": [
+          [
+            "كبير",
+            205
+          ],
+          [
+            "وسط",
+            155
+          ],
+          [
+            "صغير",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش كبدة اسكندراني",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش فارماسجق",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            145
+          ],
+          [
+            "صغير",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش سوسيس فارد",
+        "variants": [
+          [
+            "كبير",
+            195
+          ],
+          [
+            "وسط",
+            155
+          ],
+          [
+            "صغير",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش ميكس جريل",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            160
+          ],
+          [
+            "صغير",
+            125
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش شاورما فراخ",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش فاهيتا فراخ",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش سوبر كرانش",
+        "variants": [
+          [
+            "كبير",
+            200
+          ],
+          [
+            "وسط",
+            160
+          ],
+          [
+            "صغير",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش شيش طاووق",
+        "variants": [
+          [
+            "كبير",
+            170
+          ],
+          [
+            "وسط",
+            140
+          ],
+          [
+            "صغير",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش بانيه فريش",
+        "variants": [
+          [
+            "كبير",
+            185
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش زنجر",
+        "variants": [
+          [
+            "كبير",
+            185
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش زنجر جبنة",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            165
+          ],
+          [
+            "صغير",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش شاورما لحمة",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            165
+          ],
+          [
+            "صغير",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "سندوتش كرسي باريس المميز",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            165
+          ],
+          [
+            "صغير",
+            105
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crepe-meat",
+    "name": "كريب لحوم",
+    "emoji": "crepe",
+    "items": [
+      {
+        "name": "سوسيس",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "برجر",
+        "variants": [
+          [
+            "",
+            90
+          ]
+        ]
+      },
+      {
+        "name": "مشروم",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "سلامي",
+        "variants": [
+          [
+            "",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "كفتة",
+        "variants": [
+          [
+            "",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "سجق",
+        "variants": [
+          [
+            "",
+            90
+          ]
+        ]
+      },
+      {
+        "name": "سجق باربيكيو",
+        "variants": [
+          [
+            "",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "ميكس لحوم",
+        "variants": [
+          [
+            "",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "كبدة اسكندراني",
+        "variants": [
+          [
+            "",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "لحمة مفرومة",
+        "variants": [
+          [
+            "",
+            100
+          ]
+        ]
+      },
+      {
+        "name": "شاورما لحمة",
+        "variants": [
+          [
+            "",
+            140
+          ]
+        ]
+      },
+      {
+        "name": "بسطرمة",
+        "variants": [
+          [
+            "",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "بسطرمة مشروم",
+        "variants": [
+          [
+            "",
+            125
+          ]
+        ]
+      },
+      {
+        "name": "فاهيتا لحمة",
+        "variants": [
+          [
+            "",
+            145
+          ]
+        ]
+      },
+      {
+        "name": "كريب باريس (برجر وسجق وسلامي)",
+        "variants": [
+          [
+            "",
+            130
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crepe-chicken",
+    "name": "كريب فراخ",
+    "emoji": "crepe",
+    "items": [
+      {
+        "name": "زنجر",
+        "variants": [
+          [
+            "",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "رومي مدخن",
+        "variants": [
+          [
+            "",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "شاورما فراخ",
+        "variants": [
+          [
+            "",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "سوبر كرانش",
+        "variants": [
+          [
+            "",
+            135
+          ]
+        ]
+      },
+      {
+        "name": "فراخ بانيه بيتي",
+        "variants": [
+          [
+            "",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "فراخ صوص شيدر",
+        "variants": [
+          [
+            "",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "فراخ حريقة",
+        "variants": [
+          [
+            "",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "زنجر سلامي",
+        "variants": [
+          [
+            "",
+            130
+          ]
+        ]
+      },
+      {
+        "name": "زنجر مشروم",
+        "variants": [
+          [
+            "",
+            130
+          ]
+        ]
+      },
+      {
+        "name": "زنجر بطاطس",
+        "variants": [
+          [
+            "",
+            130
+          ]
+        ]
+      },
+      {
+        "name": "زنجر باربيكيو",
+        "variants": [
+          [
+            "",
+            125
+          ]
+        ]
+      },
+      {
+        "name": "زنجر فراخ رانش",
+        "variants": [
+          [
+            "",
+            125
+          ]
+        ]
+      },
+      {
+        "name": "فراخ باربيكيو",
+        "variants": [
+          [
+            "",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "شيش طاووق",
+        "variants": [
+          [
+            "",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "فاهيتا فراخ",
+        "variants": [
+          [
+            "",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "باريس المميز مشكل فراخ",
+        "variants": [
+          [
+            "",
+            140
+          ]
+        ]
+      },
+      {
+        "name": "فراخ ناجتس",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "ميكس فراخ",
+        "variants": [
+          [
+            "",
+            130
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crepe-cheese",
+    "name": "كريب جبنة",
+    "emoji": "crepe",
+    "items": [
+      {
+        "name": "موتزاريلا",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "شيدر",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "رومي",
+        "variants": [
+          [
+            "",
+            80
+          ]
+        ]
+      },
+      {
+        "name": "ميكس جبنة",
+        "variants": [
+          [
+            "",
+            90
+          ]
+        ]
+      },
+      {
+        "name": "بطاطس",
+        "variants": [
+          [
+            "",
+            60
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crepe-sweet",
+    "name": "كريب حلو",
+    "emoji": "crepe",
+    "items": [
+      {
+        "name": "شيكولاتة سادة",
+        "variants": [
+          [
+            "",
+            60
+          ]
+        ]
+      },
+      {
+        "name": "شيكولاتة موز",
+        "variants": [
+          [
+            "",
+            70
+          ]
+        ]
+      },
+      {
+        "name": "شيكولاتة اوريو",
+        "variants": [
+          [
+            "",
+            75
+          ]
+        ]
+      },
+      {
+        "name": "شيكولاتة هوهوز",
+        "variants": [
+          [
+            "",
+            75
+          ]
+        ]
+      },
+      {
+        "name": "شيكولاتة ميكس",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "شيكولاتة لوتس",
+        "variants": [
+          [
+            "",
+            90
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "souri",
+    "name": "سوري",
+    "emoji": "sandwich",
+    "items": [
+      {
+        "name": "بطاطس",
+        "variants": [
+          [
+            "",
+            30
+          ]
+        ]
+      },
+      {
+        "name": "بطاطس جبنة",
+        "variants": [
+          [
+            "",
+            40
+          ]
+        ]
+      },
+      {
+        "name": "سجق",
+        "variants": [
+          [
+            "",
+            50
+          ]
+        ]
+      },
+      {
+        "name": "كريسبي",
+        "variants": [
+          [
+            "",
+            50
+          ]
+        ]
+      },
+      {
+        "name": "كريسبي جبنة",
+        "variants": [
+          [
+            "",
+            55
+          ]
+        ]
+      },
+      {
+        "name": "برجر",
+        "variants": [
+          [
+            "",
+            70
+          ]
+        ]
+      },
+      {
+        "name": "سوسيس ميكسكان",
+        "variants": [
+          [
+            "",
+            65
+          ]
+        ]
+      },
+      {
+        "name": "كبدة اسكندراني",
+        "variants": [
+          [
+            "",
+            60
+          ]
+        ]
+      },
+      {
+        "name": "شاورما فراخ",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "شيش طاووق",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "فراخ زنجر",
+        "variants": [
+          [
+            "",
+            90
+          ]
+        ]
+      },
+      {
+        "name": "كفتة",
+        "variants": [
+          [
+            "",
+            65
+          ]
+        ]
+      },
+      {
+        "name": "شاورما لحمة",
+        "variants": [
+          [
+            "",
+            110
+          ]
+        ]
+      },
+      {
+        "name": "زنجر جبنة",
+        "variants": [
+          [
+            "",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "كريسبي بطاطس",
+        "variants": [
+          [
+            "",
+            60
+          ]
+        ]
+      },
+      {
+        "name": "فاهيتا لحمة",
+        "variants": [
+          [
+            "",
+            120
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pasta",
+    "name": "مكرونة",
+    "emoji": "pasta",
+    "items": [
+      {
+        "name": "مكرونة سجق",
+        "variants": [
+          [
+            "كبير",
+            95
+          ],
+          [
+            "وسط",
+            75
+          ],
+          [
+            "صغير",
+            50
+          ]
+        ]
+      },
+      {
+        "name": "مكرونة فراخ",
+        "variants": [
+          [
+            "كبير",
+            100
+          ],
+          [
+            "وسط",
+            80
+          ],
+          [
+            "صغير",
+            55
+          ]
+        ]
+      },
+      {
+        "name": "مكرونة لحمة",
+        "variants": [
+          [
+            "كبير",
+            105
+          ],
+          [
+            "وسط",
+            85
+          ],
+          [
+            "صغير",
+            60
+          ]
+        ]
+      },
+      {
+        "name": "مكرونة سوسيس",
+        "variants": [
+          [
+            "كبير",
+            100
+          ],
+          [
+            "وسط",
+            80
+          ],
+          [
+            "صغير",
+            55
+          ]
+        ]
+      },
+      {
+        "name": "مكرونة زنجر",
+        "variants": [
+          [
+            "كبير",
+            105
+          ],
+          [
+            "وسط",
+            90
+          ],
+          [
+            "صغير",
+            60
+          ]
+        ]
+      },
+      {
+        "name": "مكرونة بانيه كريسبي",
+        "variants": [
+          [
+            "كبير",
+            95
+          ],
+          [
+            "وسط",
+            75
+          ],
+          [
+            "صغير",
+            50
+          ]
+        ]
+      },
+      {
+        "name": "مكرونة مشروم",
+        "variants": [
+          [
+            "كبير",
+            95
+          ],
+          [
+            "وسط",
+            75
+          ],
+          [
+            "صغير",
+            45
+          ]
+        ]
+      },
+      {
+        "name": "مكرونة فاهيتا فراخ",
+        "variants": [
+          [
+            "كبير",
+            105
+          ],
+          [
+            "وسط",
+            85
+          ],
+          [
+            "صغير",
+            60
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hawawshi",
+    "name": "جواوشي",
+    "emoji": "hawawshi",
+    "items": [
+      {
+        "name": "جواوشي اسكندراني لحمة",
+        "variants": [
+          [
+            "كبير",
+            145
+          ],
+          [
+            "وسط",
+            100
+          ],
+          [
+            "صغير",
+            60
+          ]
+        ]
+      },
+      {
+        "name": "جواوشي اسكندراني سجق",
+        "variants": [
+          [
+            "كبير",
+            160
+          ],
+          [
+            "وسط",
+            140
+          ],
+          [
+            "صغير",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "جواوشي سوسيس",
+        "variants": [
+          [
+            "كبير",
+            160
+          ],
+          [
+            "وسط",
+            130
+          ],
+          [
+            "صغير",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "جواوشي باريس المميز",
+        "variants": [
+          [
+            "كبير",
+            190
+          ],
+          [
+            "وسط",
+            150
+          ],
+          [
+            "صغير",
+            110
+          ]
+        ]
+      },
+      {
+        "name": "جواوشي ميكس لحوم",
+        "variants": [
+          [
+            "كبير",
+            180
+          ],
+          [
+            "وسط",
+            140
+          ],
+          [
+            "صغير",
+            105
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burger",
+    "name": "برجر",
+    "emoji": "burger",
+    "items": [
+      {
+        "name": "برجر سادة",
+        "variants": [
+          [
+            "",
+            85
+          ]
+        ]
+      },
+      {
+        "name": "برجر جبنة",
+        "variants": [
+          [
+            "",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "برجر بيف",
+        "variants": [
+          [
+            "",
+            95
+          ]
+        ]
+      },
+      {
+        "name": "برجر ميكس",
+        "variants": [
+          [
+            "",
+            115
+          ]
+        ]
+      },
+      {
+        "name": "برجر دبلكس سادة",
+        "variants": [
+          [
+            "",
+            130
+          ]
+        ]
+      },
+      {
+        "name": "برجر دبلكس ميكس",
+        "variants": [
+          [
+            "",
+            140
+          ]
+        ]
+      },
+      {
+        "name": "برجر دبلكس جبنة",
+        "variants": [
+          [
+            "",
+            145
+          ]
+        ]
+      },
+      {
+        "name": "برجر بسطرمة",
+        "variants": [
+          [
+            "",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "برجر مشروم على بسطرمة",
+        "variants": [
+          [
+            "",
+            130
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fries",
+    "name": "سوبر فرايز",
+    "emoji": "fries",
+    "items": [
+      {
+        "name": "باكت بطاطس كبير",
+        "variants": [
+          [
+            "",
+            50
+          ]
+        ]
+      },
+      {
+        "name": "بطاطس صوص شيدر",
+        "variants": [
+          [
+            "",
+            70
+          ]
+        ]
+      },
+      {
+        "name": "بطاطس زنجر وشيدر",
+        "variants": [
+          [
+            "",
+            90
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dips",
+    "name": "متبلات",
+    "emoji": "sauce",
+    "items": [
+      {
+        "name": "علبة كلو سادة",
+        "variants": [
+          [
+            "",
+            15
+          ]
+        ]
+      },
+      {
+        "name": "علبة تومية",
+        "variants": [
+          [
+            "",
+            15
+          ]
+        ]
+      },
+      {
+        "name": "علبة باربيكيو",
+        "variants": [
+          [
+            "",
+            15
+          ]
+        ]
+      },
+      {
+        "name": "علبة صوص رانش",
+        "variants": [
+          [
+            "",
+            25
+          ]
+        ]
+      },
+      {
+        "name": "باكيت بطاطس فرنش فرايز",
+        "variants": [
+          [
+            "",
+            25
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "extras",
+    "name": "إضافات",
+    "emoji": "sauce",
+    "items": [
+      {
+        "name": "جبنة موتزاريلا",
+        "variants": [
+          [
+            "كبير",
+            50
+          ],
+          [
+            "وسط",
+            40
+          ],
+          [
+            "صغير",
+            30
+          ]
+        ]
+      },
+      {
+        "name": "لحمة",
+        "variants": [
+          [
+            "كبير",
+            50
+          ],
+          [
+            "وسط",
+            45
+          ],
+          [
+            "صغير",
+            30
+          ]
+        ]
+      },
+      {
+        "name": "فراخ",
+        "variants": [
+          [
+            "كبير",
+            50
+          ],
+          [
+            "وسط",
+            45
+          ],
+          [
+            "صغير",
+            30
+          ]
+        ]
+      },
+      {
+        "name": "مشروم",
+        "variants": [
+          [
+            "كبير",
+            50
+          ],
+          [
+            "وسط",
+            40
+          ],
+          [
+            "صغير",
+            30
+          ]
+        ]
+      },
+      {
+        "name": "جبنة شيدر",
+        "variants": [
+          [
+            "",
+            30
+          ]
+        ]
+      },
+      {
+        "name": "إضافة رانش",
+        "variants": [
+          [
+            "",
+            25
+          ]
+        ]
+      },
+      {
+        "name": "إضافة باربيكيو",
+        "variants": [
+          [
+            "",
+            25
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drinks",
+    "name": "مشروبات",
+    "emoji": "drink",
+    "items": [
+      {
+        "name": "كانز",
+        "variants": [
+          [
+            "",
+            20
+          ]
+        ]
+      },
+      {
+        "name": "بوتل",
+        "variants": [
+          [
+            "",
+            40
+          ]
+        ]
+      }
+    ]
+  }
+];
+
+    var CART_KEY = "paris-cart-v1";
+    var cart = [];
+    var activeCategory = MENU[0].id;
+    var orderType = "delivery";
+
+    var el = {
+      tablist: document.getElementById("category-tablist"),
+      panel: document.getElementById("menu-panel"),
+      cartBar: document.getElementById("cart-bar"),
+      cartBarBtn: document.getElementById("cart-bar-btn"),
+      cartCount: document.getElementById("cart-count"),
+      cartTotal: document.getElementById("cart-total"),
+      modal: document.getElementById("order-modal"),
+      modalTotal: document.getElementById("modal-total"),
+      cartList: document.getElementById("cart-list"),
+      cartEmpty: document.getElementById("cart-empty"),
+      deliveryNote: document.getElementById("delivery-note"),
+      form: document.getElementById("order-form"),
+      confirmation: document.getElementById("order-confirmation"),
+      confirmedPreview: document.getElementById("confirmed-msg-preview"),
+      confirmedLink: document.getElementById("confirmed-wa-link"),
+      name: document.getElementById("order-name"),
+      phone: document.getElementById("order-phone"),
+      address: document.getElementById("order-address"),
+      notes: document.getElementById("order-notes"),
+      addressNote: document.getElementById("address-optional-note"),
+      toast: document.getElementById("toast"),
+      offline: document.getElementById("offline-toast"),
+      statusBadge: document.getElementById("open-status-badge"),
+      sheet: document.getElementById("item-sheet"),
+      sheetTitle: document.getElementById("sheet-title"),
+      sheetDesc: document.getElementById("sheet-desc"),
+      sheetVariants: document.getElementById("sheet-variants"),
+      sheetAddBtn: document.getElementById("sheet-add-btn"),
+      sheetAddPrice: document.getElementById("sheet-add-price"),
+      closeSheetBtn: document.getElementById("close-sheet-btn")
+    };
+
+    function money(n) { return n + " ج.م"; }
+
+    function loadCart() {
+      try {
+        var raw = localStorage.getItem(CART_KEY);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        if (Array.isArray(saved)) {
+          cart = saved.filter(function (line) {
+            return line && typeof line.price === "number" && line.qty > 0;
+          });
+        }
+      } catch (e) { cart = []; }
+    }
+
+    function saveCart() {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+    }
+
+    function cartTotal() {
+      return cart.reduce(function (sum, line) { return sum + line.price * line.qty; }, 0);
+    }
+
+    function cartCount() {
+      return cart.reduce(function (sum, line) { return sum + line.qty; }, 0);
+    }
+
+    function renderTabs() {
+      el.tablist.innerHTML = MENU.map(function (cat) {
+        return '<button type="button" class="tab-btn' + (cat.id === activeCategory ? " is-active" : "") +
+          '" role="tab" aria-selected="' + (cat.id === activeCategory) + '" data-cat="' + cat.id + '">' +
+          cat.name + "</button>";
+      }).join("");
+      var activeBtn = el.tablist.querySelector(".tab-btn.is-active");
+      if (activeBtn) activeBtn.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+
+    function renderMenu() {
+      var cat = MENU.filter(function (c) { return c.id === activeCategory; })[0] || MENU[0];
+      var html = '<div class="category-banner"><div class="cat-text"><h3>' + cat.name + "</h3><p>" +
+        cat.items.length + " أصناف · الأسعار بالجنيه المصري</p></div>" +
+        '<div class="cat-emoji" aria-hidden="true">' + (ICONS[cat.emoji] || "") + "</div></div>";
+      html += '<div class="menu-grid">';
+      cat.items.forEach(function (item, itemIndex) {
+        var imgSrc = ITEM_IMG[cat.id + "|" + itemIndex];
+        html += '<article class="menu-card" role="button" tabindex="0" aria-haspopup="dialog" data-cat="' + cat.id +
+          '" data-item="' + itemIndex + '"><div class="menu-card-media">' +
+          (imgSrc
+            ? '<img src="' + imgSrc + '" alt="' + item.name + '" decoding="async">'
+            : '<span class="media-ph" aria-hidden="true">' + (ICONS[cat.emoji] || "") + "</span>") +
+          '</div><div class="menu-card-top">' +
+          '<h4 class="menu-item-name">' + item.name + "</h4>" +
+          '<span class="item-status is-available">متاح</span></div>' +
+          (item.desc ? '<p class="card-open-hint">اضغط لعرض المكونات<span class="chev" aria-hidden="true">\u2039</span></p>' : "") +
+          '<div class="price-row">';
+        item.variants.forEach(function (variant, variantIndex) {
+          html += '<button type="button" class="price-btn" data-cat="' + cat.id + '" data-item="' + itemIndex +
+            '" data-variant="' + variantIndex + '">' +
+            (variant[0] ? '<span class="price-label">' + variant[0] + "</span>" : "") +
+            '<span class="price-val">' + money(variant[1]) + "</span></button>";
+        });
+        html += "</div></article>";
+      });
+      html += "</div>";
+      el.panel.innerHTML = html;
+    }
+
+    function findItem(catId, itemIndex, variantIndex) {
+      var cat = MENU.filter(function (c) { return c.id === catId; })[0];
+      if (!cat) return null;
+      var item = cat.items[itemIndex];
+      if (!item) return null;
+      var variant = item.variants[variantIndex];
+      if (!variant) return null;
+      return { catName: cat.name, itemName: item.name, label: variant[0], price: variant[1] };
+    }
+
+    function addToCart(catId, itemIndex, variantIndex) {
+      var found = findItem(catId, itemIndex, variantIndex);
+      if (!found) return;
+      var key = catId + "|" + itemIndex + "|" + variantIndex;
+      var line = cart.filter(function (l) { return l.key === key; })[0];
+      if (line) {
+        line.qty += 1;
+      } else {
+        cart.push({
+          key: key,
+          name: found.itemName,
+          label: found.label,
+          price: found.price,
+          qty: 1
+        });
+      }
+      saveCart();
+      renderCart();
+      showToast("اتضاف للسلة: " + found.itemName + (found.label ? " (" + found.label + ")" : ""));
+    }
+
+    function changeQty(key, delta) {
+      var line = cart.filter(function (l) { return l.key === key; })[0];
+      if (!line) return;
+      line.qty += delta;
+      if (line.qty <= 0) {
+        cart = cart.filter(function (l) { return l.key !== key; });
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeLine(key) {
+      cart = cart.filter(function (l) { return l.key !== key; });
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      var count = cartCount();
+      var total = cartTotal();
+
+      el.cartCount.textContent = count;
+      el.cartTotal.textContent = total;
+      el.modalTotal.textContent = total;
+      el.cartBar.hidden = count === 0;
+      document.body.classList.toggle("has-cart", count > 0);
+
+      if (!cart.length) {
+        el.cartList.innerHTML = "";
+        el.cartEmpty.hidden = false;
+        return;
+      }
+      el.cartEmpty.hidden = true;
+
+      el.cartList.innerHTML = cart.map(function (line) {
+        return '<div class="cart-row">' +
+          '<div class="cart-row-top">' +
+            '<div><div class="cart-row-name">' + line.name + "</div>" +
+            (line.label ? '<div class="cart-row-sub">' + line.label + "</div>" : "") +
+          "</div>" +
+          '<button type="button" class="cart-remove" data-remove="' + line.key + '" aria-label="حذف ' + line.name + '">✕</button>' +
+          "</div>" +
+          '<div class="cart-row-bottom">' +
+            '<div class="qty">' +
+              '<button type="button" class="qty-btn" data-dec="' + line.key + '" aria-label="تقليل">−</button>' +
+              '<span class="qty-val">' + line.qty + "</span>" +
+              '<button type="button" class="qty-btn" data-inc="' + line.key + '" aria-label="زيادة">+</button>' +
+            "</div>" +
+            '<div class="cart-row-total">' + money(line.price * line.qty) + "</div>" +
+          "</div></div>";
+      }).join("");
+    }
+
+    var toastTimer = null;
+    function showToast(message) {
+      el.toast.textContent = message;
+      el.toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.toast.hidden = true; }, 2200);
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      var isDelivery = type === "delivery";
+      document.getElementById("type-delivery-btn").classList.toggle("is-active", isDelivery);
+      document.getElementById("type-delivery-btn").setAttribute("aria-pressed", String(isDelivery));
+      document.getElementById("type-pickup-btn").classList.toggle("is-active", !isDelivery);
+      document.getElementById("type-pickup-btn").setAttribute("aria-pressed", String(!isDelivery));
+      el.addressNote.hidden = isDelivery;
+      el.deliveryNote.hidden = !isDelivery;
+    }
+
+    function openModal() {
+      el.modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      el.confirmation.hidden = true;
+      el.form.hidden = false;
+      renderCart();
+      var panel = el.modal.querySelector(".modal-panel");
+      if (panel) panel.scrollTop = 0;
+    }
+
+    function closeModal() {
+      el.modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    function clearErrors() {
+      ["name", "phone", "address"].forEach(function (field) {
+        var node = document.getElementById("err-" + field);
+        if (node) { node.hidden = true; node.textContent = ""; }
+      });
+    }
+
+    function showError(field, message) {
+      var node = document.getElementById("err-" + field);
+      if (node) { node.textContent = message; node.hidden = false; }
+    }
+
+    function buildMessage() {
+      var lines = [];
+      lines.push("🍕 طلب جديد من " + RESTAURANT.name);
+      lines.push("");
+      lines.push("نوع الطلب: " + (orderType === "delivery" ? "توصيل" : "استلام من الفرع"));
+      lines.push("الاسم: " + el.name.value.trim());
+      lines.push("الموبايل: " + el.phone.value.trim());
+      if (orderType === "delivery") {
+        lines.push("العنوان: " + el.address.value.trim());
+      }
+      lines.push("");
+      lines.push("الطلب:");
+      cart.forEach(function (line) {
+        lines.push(line.qty + " × " + line.name + (line.label ? " (" + line.label + ")" : "") +
+          " = " + money(line.price * line.qty));
+      });
+      lines.push("");
+      lines.push("الإجمالي: " + money(cartTotal()));
+      var notes = el.notes.value.trim();
+      if (notes) {
+        lines.push("");
+        lines.push("ملاحظات: " + notes);
+      }
+      return lines.join("\n");
+    }
+
+    function whatsappUrl(message) {
+      return "https://wa.me/" + RESTAURANT.whatsapp + "?text=" + encodeURIComponent(message);
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      clearErrors();
+
+      if (!cart.length) {
+        showToast("السلة فاضية. اختار أصناف من المنيو الأول.");
+        return;
+      }
+
+      var ok = true;
+      var name = el.name.value.trim();
+      var phone = el.phone.value.trim();
+      var address = el.address.value.trim();
+
+      if (name.length < 2) {
+        showError("name", "اكتب اسمك من فضلك.");
+        ok = false;
+      }
+      if (!/^01[0125][0-9]{8}$/.test(phone)) {
+        showError("phone", "اكتب رقم موبايل مصري صحيح زي 01012345678.");
+        ok = false;
+      }
+      if (orderType === "delivery" && address.length < 5) {
+        showError("address", "اكتب العنوان بالتفصيل عشان الطلب يوصل.");
+        ok = false;
+      }
+      if (!ok) return;
+
+      var message = buildMessage();
+      var url = whatsappUrl(message);
+
+      el.confirmedPreview.textContent = message;
+      el.confirmedLink.href = url;
+      el.form.hidden = true;
+      el.confirmation.hidden = false;
+      var panel = el.modal.querySelector(".modal-panel");
+      if (panel) panel.scrollTop = 0;
+
+      window.open(url, "_blank", "noopener");
+    }
+
+    function updateStatus() {
+      var now = new Date();
+      var hour = now.getHours();
+      var isOpen = true;
+      el.statusBadge.textContent = "توصيل ٢٤ ساعة";
+      el.statusBadge.classList.toggle("is-open", isOpen);
+      el.statusBadge.classList.toggle("is-closed", !isOpen);
+    }
+
+    function handleTabClick(event) {
+      var btn = event.target.closest("[data-cat]");
+      if (!btn || !btn.classList.contains("tab-btn")) return;
+      activeCategory = btn.getAttribute("data-cat");
+      renderTabs();
+      renderMenu();
+    }
+
+    var sheetState = { catId: null, itemIndex: 0, variantIndex: 0 };
+
+    function sheetItem() {
+      var cat = MENU.filter(function (c) { return c.id === sheetState.catId; })[0];
+      if (!cat) return null;
+      var item = cat.items[sheetState.itemIndex];
+      if (!item) return null;
+      return { cat: cat, item: item };
+    }
+
+    function renderSheet() {
+      var found = sheetItem();
+      if (!found) return;
+      var item = found.item;
+      el.sheetTitle.textContent = item.name;
+      if (item.desc) {
+        el.sheetDesc.textContent = item.desc;
+        el.sheetDesc.hidden = false;
+      } else {
+        el.sheetDesc.textContent = "";
+        el.sheetDesc.hidden = true;
+      }
+      el.sheetVariants.innerHTML = item.variants.map(function (variant, index) {
+        return '<button type="button" class="price-btn' + (index === sheetState.variantIndex ? " is-highlighted" : "") +
+          '" data-sheet-variant="' + index + '" aria-pressed="' + (index === sheetState.variantIndex) + '">' +
+          (variant[0] ? '<span class="price-label">' + variant[0] + "</span>" : "") +
+          '<span class="price-val">' + money(variant[1]) + "</span></button>";
+      }).join("");
+      el.sheetVariants.hidden = item.variants.length < 2;
+      var selected = item.variants[sheetState.variantIndex] || item.variants[0];
+      el.sheetAddPrice.textContent = selected ? selected[1] : 0;
+    }
+
+    function openSheet(catId, itemIndex) {
+      sheetState = { catId: catId, itemIndex: itemIndex, variantIndex: 0 };
+      el.toast.hidden = true;
+      clearTimeout(toastTimer);
+      renderSheet();
+      el.sheet.hidden = false;
+      document.body.style.overflow = "hidden";
+      var panel = el.sheet.querySelector(".modal-panel");
+      if (panel) panel.scrollTop = 0;
+    }
+
+    function closeSheet() {
+      el.sheet.hidden = true;
+      document.body.style.overflow = el.modal.hidden ? "" : "hidden";
+    }
+
+    function handlePanelClick(event) {
+      var btn = event.target.closest(".price-btn");
+      if (btn) {
+        addToCart(
+          btn.getAttribute("data-cat"),
+          parseInt(btn.getAttribute("data-item"), 10),
+          parseInt(btn.getAttribute("data-variant"), 10)
+        );
+        return;
+      }
+      var card = event.target.closest(".menu-card");
+      if (!card) return;
+      openSheet(card.getAttribute("data-cat"), parseInt(card.getAttribute("data-item"), 10));
+    }
+
+    function handleCartClick(event) {
+      var target = event.target.closest("[data-inc],[data-dec],[data-remove]");
+      if (!target) return;
+      if (target.hasAttribute("data-inc")) changeQty(target.getAttribute("data-inc"), 1);
+      else if (target.hasAttribute("data-dec")) changeQty(target.getAttribute("data-dec"), -1);
+      else if (target.hasAttribute("data-remove")) removeLine(target.getAttribute("data-remove"));
+    }
+
+    el.tablist.addEventListener("click", handleTabClick);
+    el.panel.addEventListener("click", handlePanelClick);
+    el.cartList.addEventListener("click", handleCartClick);
+    el.cartBarBtn.addEventListener("click", openModal);
+    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+    el.modal.addEventListener("click", function (event) {
+      if (event.target === el.modal) closeModal();
+    });
+    el.panel.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      var card = event.target.closest(".menu-card");
+      if (!card) return;
+      event.preventDefault();
+      openSheet(card.getAttribute("data-cat"), parseInt(card.getAttribute("data-item"), 10));
+    });
+    el.sheetVariants.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-sheet-variant]");
+      if (!btn) return;
+      sheetState.variantIndex = parseInt(btn.getAttribute("data-sheet-variant"), 10);
+      renderSheet();
+    });
+    el.sheetAddBtn.addEventListener("click", function () {
+      addToCart(sheetState.catId, sheetState.itemIndex, sheetState.variantIndex);
+      closeSheet();
+    });
+    el.closeSheetBtn.addEventListener("click", closeSheet);
+    el.sheet.addEventListener("click", function (event) {
+      if (event.target === el.sheet) closeSheet();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (!el.sheet.hidden) { closeSheet(); return; }
+      if (!el.modal.hidden) closeModal();
+    });
+    document.getElementById("type-delivery-btn").addEventListener("click", function () { setOrderType("delivery"); });
+    document.getElementById("type-pickup-btn").addEventListener("click", function () { setOrderType("pickup"); });
+    el.form.addEventListener("submit", submitOrder);
+    document.getElementById("new-order-btn").addEventListener("click", function () {
+      cart = [];
+      saveCart();
+      renderCart();
+      el.name.value = "";
+      el.address.value = "";
+      el.notes.value = "";
+      clearErrors();
+      setOrderType("delivery");
+      closeModal();
+      showToast("تمام. جاهزين لطلب جديد.");
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-open-order]"), function (btn) {
+      btn.addEventListener("click", function () {
+        if (!cart.length) {
+          document.getElementById("menu-heading").scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("اختار أصنافك من المنيو الأول.");
+          return;
+        }
+        openModal();
+      });
+    });
+
+    window.addEventListener("offline", function () { el.offline.hidden = false; });
+    window.addEventListener("online", function () { el.offline.hidden = true; });
+    if (!navigator.onLine) el.offline.hidden = false;
+
+    loadCart();
+    renderTabs();
+    renderMenu();
+    renderCart();
+    setOrderType("delivery");
+    updateStatus();
+    setInterval(updateStatus, 60000);
+  })();
+  </script>
+</body>
+</html>
