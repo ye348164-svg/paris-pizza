@@ -1,0 +1,33 @@
+{
+  "name": "بيتزا باريس - حدائق حلوان",
+  "short_name": "بيتزا باريس",
+  "description": "منيو وطلبات بيتزا باريس - بيتزا، كريب، ساندوتش، مكرونة، حواوشي، سوري",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140506",
+  "theme_color": "#1a0607",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
